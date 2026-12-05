@@ -111,3 +111,14 @@ def load(
     predictors = read_long_short(raw_path(PREDICTOR_ID, raw_dir, manifest))
     placebos = read_long_short(raw_path(PLACEBO_ID, raw_dir, manifest))
     return doc, combine(doc, predictors, placebos)
+
+
+def read_portfolio_legs(path: Path, signal: str) -> pd.DataFrame:
+    """Every portfolio of one signal, wide: one column per port ('01', ..., 'LS'), by month."""
+    raw = pd.read_parquet(
+        path, columns=["signalname", "port", "date", "ret"], filters=[("signalname", "==", signal)]
+    )
+    if raw.empty:
+        raise ValueError(f"{path} has no portfolios for {signal}")
+    raw["month"] = pd.PeriodIndex(pd.to_datetime(raw["date"]), freq="M")
+    return raw.pivot(index="month", columns="port", values="ret").sort_index()

@@ -171,6 +171,39 @@ def before_after_chart(table: pd.DataFrame) -> plt.Figure:
     return fig
 
 
+REALTIME_LABELS = {
+    "hindsight": "Hindsight: best anomalies picked with the full sample, held from day one",
+    "hindsight_published": "Same picks, but each held only after it was published",
+    "realtime": "Real time: published anomalies with a trailing t-stat above 2",
+}
+REALTIME_COLOURS = {
+    "hindsight": BLUE_RAMP[2],
+    "hindsight_published": CATEGORICAL[0],
+    "realtime": CATEGORICAL[1],
+}
+
+
+def realtime_chart(results: dict) -> plt.Figure:
+    rt = results["realtime"]
+    g = rt["growth_of_1"]
+    fig, ax = plt.subplots(figsize=(8, 4.6))
+    for name, label in REALTIME_LABELS.items():
+        s = rt["portfolios"][name]["sharpe"]
+        ax.plot(
+            g["years"],
+            g[name],
+            color=REALTIME_COLOURS[name],
+            label=f"{label} (Sharpe {s['estimate']:.2f})",
+        )
+    ax.set_yscale("log")
+    ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"${v:g}"))
+    ax.set_xlabel(f"Year end ({rt['window'][0][:4]} to {rt['window'][1][:4]})")
+    ax.set_ylabel("Growth of $1 (log scale, before trading costs)")
+    ax.legend(loc="lower right", fontsize=8.5)
+    ax.set_title("A backtest that knows the future looks much better than real time")
+    return fig
+
+
 def make_all(results: dict, table: pd.DataFrame, out: Path) -> list[Path]:
     use_style()
     out = Path(out)
@@ -180,6 +213,7 @@ def make_all(results: dict, table: pd.DataFrame, out: Path) -> list[Path]:
         ("02_event_time.png", event_time_chart(results)),
         ("03_t_stats.png", t_stat_chart(table)),
         ("04_before_after.png", before_after_chart(table)),
+        ("05_realtime.png", realtime_chart(results)),
     ):
         made.append(save(fig, out / name))
         plt.close(fig)

@@ -10,8 +10,10 @@ from pathlib import Path
 import pandas as pd
 
 from dap.anomalies import evaluate as E
+from dap.anomalies import factors as F
 from dap.anomalies import periods as P
-from dap.anomalies.data import load
+from dap.anomalies import realtime as RT
+from dap.anomalies.data import PREDICTOR_ID, load, raw_path, read_portfolio_legs
 from dap.common import paths
 from dap.common.io import sig, write_json
 
@@ -57,7 +59,29 @@ def write_signals(table: pd.DataFrame, path: Path) -> Path:
     return path
 
 
-def analyse(doc: pd.DataFrame, returns: pd.DataFrame) -> tuple[dict, pd.DataFrame]:
+def factor_adjusted(panel: pd.DataFrame, factors: pd.DataFrame) -> dict:
+    """The decay analysis again, on returns with each signal's factor exposure taken out."""
+    frame = E.decay_frame(panel)
+    adjusted = F.adjust(frame, factors, ["post_sample", "post_pub"])
+    stats = P.in_sample_stats(adjusted)
+    ok = P.scalable(stats)
+    scaled = P.scale(adjusted, stats, ok)
+    return {
+        "factors": list(F.FACTORS),
+        "factor_signals": F.FACTOR_SIGNALS,
+        "months": [str(factors.index.min()), str(factors.index.max())],
+        "signals": int(adjusted["signal"].nunique()),
+        "scalable": int(len(ok)),
+        "in_sample_alpha_mean": float(stats.loc[ok, "mean"].mean()),
+        "scaled": E.decay(scaled, "ret_scaled"),
+        "unscaled": E.decay(adjusted, "ret"),
+    }
+
+
+def analyse(
+    doc: pd.DataFrame, returns: pd.DataFrame, factors: pd.DataFrame | None = None
+) -> tuple[dict, pd.DataFrame]:
+    """Every analysis. `factors` (from factors.build) is optional so tests can skip that part."""
     predictors = doc[doc["kind"] == "predictor"]
     panel = P.assign(returns[returns["kind"] == "predictor"], doc)
     stats = P.in_sample_stats(panel)
@@ -113,6 +137,7 @@ def analyse(doc: pd.DataFrame, returns: pd.DataFrame) -> tuple[dict, pd.DataFram
             "placebos_in_sample": E.multiple_testing(placebo_stats["t"]),
         },
         "event_time": E.event_time(scaled),
+        "realtime": RT.compare(returns[returns["kind"] == "predictor"], predictors["pub_year"]),
         "settings": {
             "scalable_rule": "in-sample mean > 0 and in-sample t > 1.96",
             "publication_year": "counts as before publication (post_pub starts the next January)",
@@ -123,16 +148,32 @@ def analyse(doc: pd.DataFrame, returns: pd.DataFrame) -> tuple[dict, pd.DataFram
             "survival_min_post_pub_months": 24,
             "thin_portfolio_stocks": THIN_PORTFOLIO,
             "osap_release": "2026.10",
+            "realtime_entry_t": RT.T_ENTRY,
+            "realtime_min_history_months": RT.MIN_HISTORY,
+            "realtime_min_signals": RT.MIN_SIGNALS,
+            "bootstrap": "paired stationary bootstrap over months",
+            "bootstrap_mean_block_months": RT.BLOCK,
+            "bootstrap_resamples": RT.N_BOOT,
+            "seed": RT.SEED,
         },
     }
+    if factors is not None:
+        log.info("factor-adjusted decay")
+        results["factor_adjusted"] = factor_adjusted(panel, factors)
     return sig(results), table
+
+
+def load_all() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """(doc, returns, factors) from the verified raw files."""
+    doc, returns = load()
+    size_legs = read_portfolio_legs(raw_path(PREDICTOR_ID), F.FACTOR_SIGNALS["size"])
+    return doc, returns, F.build(size_legs, returns)
 
 
 def train(out_dir: Path | None = None) -> dict:
     from dap.anomalies import figures
 
-    doc, returns = load()
-    results, table = analyse(doc, returns)
+    results, table = analyse(*load_all())
     out = Path(out_dir or reports_dir())
     results_path = out / "results.json"
     write_json(results_path, results)

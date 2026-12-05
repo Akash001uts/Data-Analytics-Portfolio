@@ -385,9 +385,149 @@ def test_analyse_runs_end_to_end_and_repeats_exactly():
 @pytest.mark.real_data
 @pytest.mark.skipif(not _real.exists(), reason="run `dap anomalies fetch` first")
 def test_committed_results_match_a_fresh_run():
-    from dap.anomalies.train import analyse, reports_dir
+    from dap.anomalies.train import analyse, load_all, reports_dir
     from dap.common.io import read_json
 
-    results, _ = analyse(*D.load())
+    results, _ = analyse(*load_all())
     committed = read_json(reports_dir() / "results.json")
     assert results == committed
+
+
+# --- Phase 3: factor adjustment and the real-time portfolio ------------------------------------
+
+
+def wide_returns(values: dict[str, np.ndarray], first="1980-01"):
+    span = pd.period_range(first, periods=len(next(iter(values.values()))), freq="M")
+    return pd.concat(
+        [pd.DataFrame({"signal": s, "month": span, "ret": v}) for s, v in values.items()],
+        ignore_index=True,
+    )
+
+
+def test_trailing_t_uses_only_earlier_months():
+    from dap.anomalies import realtime as RT
+
+    rng = np.random.default_rng(7)
+    x = rng.normal(0.5, 1, 120)
+    R = RT.wide(wide_returns({"A": x}))
+    t = RT.trailing_t(R, min_history=36)["A"]
+    assert t.iloc[:36].isna().all()  # fewer than 36 earlier months
+    k = 80
+    past = x[:k]
+    assert t.iloc[k] == pytest.approx(past.mean() / (past.std(ddof=1) / np.sqrt(k)))
+
+
+def test_realtime_holds_nothing_before_publication():
+    from dap.anomalies import realtime as RT
+
+    rng = np.random.default_rng(8)
+    R = RT.wide(wide_returns({s: rng.normal(1, 1, 480) for s in "ABC"}))
+    pub = pd.Series({"A": 1985, "B": 1995, "C": 2005})
+    held = RT.holdings(R, pub)
+    for name in ("hindsight_published", "realtime"):
+        for s, y in pub.items():
+            assert not held[name].loc[R.index.year <= y, s].any(), (name, s)
+        assert held[name]["C"].loc[R.index.year > 2005].any()
+    assert held["hindsight"]["C"].loc[R.index.year <= 2005].any()  # hindsight ignores publication
+
+
+def test_realtime_never_looks_ahead():
+    """Changing every return from month t on must not change what is held up to and including t."""
+    from dap.anomalies import realtime as RT
+
+    rng = np.random.default_rng(9)
+    vals = {s: rng.normal(0.3, 1, 480) for s in "ABCDE"}
+    pub = pd.Series({"A": 1982, "B": 1984, "C": 1986, "D": 1990, "E": 1995})
+    R = RT.wide(wide_returns(vals))
+    cut = pd.Period("2000-06", "M")
+    shocked = R.copy()
+    shocked.loc[shocked.index >= cut] = -400.0  # enough to sink any t-stat that sees it
+    a, b = RT.holdings(R, pub)["realtime"], RT.holdings(shocked, pub)["realtime"]
+    pd.testing.assert_frame_equal(a.loc[:cut], b.loc[:cut])  # this month's return isn't used
+    ra, _ = RT.portfolio_returns(R, a)
+    rb, _ = RT.portfolio_returns(shocked, b)
+    pd.testing.assert_series_equal(ra.loc[: cut - 1], rb.loc[: cut - 1])
+    # the hindsight portfolio, by design, does change: it picks with the full sample
+    assert not RT.full_sample_t(R).equals(RT.full_sample_t(shocked))
+
+
+def test_replication_labels_never_reach_the_realtime_portfolio():
+    from dap.anomalies.train import analyse
+
+    doc, returns = synthetic_market(n_signals=20, seed=10)
+    doc = doc.assign(authors="x", journal="x", cat_data="x", cat_economic="x")
+    relabelled = doc.assign(osap_class="4_not", paper_t=99.0, paper_return=-5.0)
+    a, _ = analyse(doc, returns)
+    b, _ = analyse(relabelled, returns)
+    assert a["realtime"] == b["realtime"]
+
+
+def test_stationary_bootstrap():
+    from dap.anomalies import realtime as RT
+
+    idx = RT.stationary_indices(500, 12, np.random.default_rng(0))
+    assert idx.min() >= 0 and idx.max() < 500
+    steps = np.diff(idx) % 500
+    assert 0.85 < (steps == 1).mean() < 0.97  # mostly runs of consecutive months (1 - 1/12)
+    again = RT.stationary_indices(500, 12, np.random.default_rng(0))
+    np.testing.assert_array_equal(idx, again)
+
+
+def test_paired_bootstrap_difference_of_identical_series_is_zero():
+    from dap.anomalies import realtime as RT
+
+    x = np.random.default_rng(1).normal(0.5, 1, 300)
+    single, diffs = RT.paired_bootstrap(pd.DataFrame({"a": x, "b": x}), n_boot=200)
+    d = diffs["a minus b"]
+    assert d["estimate"] == d["ci_low"] == d["ci_high"] == 0
+    assert single["a"]["ci_low"] < single["a"]["estimate"] < single["a"]["ci_high"]
+
+
+def test_window_starts_in_january():
+    from dap.anomalies import realtime as RT
+
+    idx = pd.period_range("1980-01", periods=36, freq="M")
+    count = pd.Series(np.arange(36), index=idx)
+    assert RT.window_start(count, 10) == pd.Period("1981-01", "M")
+    assert RT.window_start(count, 12) == pd.Period("1981-01", "M")
+
+
+def test_factor_adjustment_removes_exposure_but_keeps_the_decay():
+    from dap.anomalies import evaluate as E
+    from dap.anomalies import factors as F
+
+    rng = np.random.default_rng(11)
+    span = months("1965-01", "2020-12")
+    fac = pd.DataFrame({f: rng.normal(0.5, 3, len(span)) for f in F.FACTORS}, index=span)
+    doc, returns = synthetic_market(n_signals=20, seed=12)
+    returns = returns[returns.month >= span[0]].copy()
+    beta = dict(zip(doc.index, rng.normal(0.8, 0.3, len(doc)), strict=True))
+    loading = returns["signal"].map(beta).to_numpy()
+    returns["ret"] = returns["ret"] + loading * returns["month"].map(fac["value"]).to_numpy()
+
+    frame = E.decay_frame(P.assign(returns, doc))
+    adjusted = F.adjust(frame, fac, ["post_sample", "post_pub"])
+    joined = adjusted.join(fac, on="month")
+    assert abs(joined["ret"].corr(joined["value"])) < 0.05
+    fit = E.decay(adjusted, "ret")
+    assert fit["post_pub"]["coef"] == pytest.approx(-0.5, abs=0.1)
+
+
+def test_a_factor_signal_is_not_regressed_on_itself():
+    from dap.anomalies import factors as F
+
+    span = months("1990-01", "2010-12")
+    rng = np.random.default_rng(13)
+    fac = pd.DataFrame({f: rng.normal(0, 1, len(span)) for f in F.FACTORS}, index=span)
+    panel = pd.DataFrame(
+        {
+            "signal": "Size",
+            "month": span,
+            "ret": fac["size"].to_numpy() + 1.0,
+            "post_sample": 0.0,
+            "post_pub": 0.0,
+        }
+    )
+    out = F.adjust(panel, fac, ["post_sample", "post_pub"])
+    # Size against the other five factors keeps its own variation
+    assert out["ret"].std() == pytest.approx(panel["ret"].std(), rel=0.1)
