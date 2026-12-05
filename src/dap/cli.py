@@ -149,6 +149,25 @@ def _anomalies_fetch(args: argparse.Namespace) -> int:
     return 0
 
 
+def _anomalies_train(args: argparse.Namespace) -> int:
+    from dap.anomalies.train import train
+
+    try:
+        out = train()
+    except FileNotFoundError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    for key in ("results", "signals"):
+        print(f"wrote {out[key]}")
+    for f in out["figures"]:
+        print(f"wrote {f}")
+    d = out["stats"]["decay"]["scaled"]
+    for x in ("post_sample", "post_pub"):
+        c = d[x]
+        print(f"{x:12} {c['coef']:+.3f}  t (month cluster) {c['t_month_cluster']:.2f}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="dap", description=__doc__)
     parser.add_argument("-v", "--verbose", action="store_true", help="log progress")
@@ -210,6 +229,8 @@ def build_parser() -> argparse.ArgumentParser:
     afetch.add_argument("--raw-dir", help="where raw files go (default: data/raw)")
     afetch.add_argument("--force", action="store_true", help="download again even if verified")
     afetch.set_defaults(func=_anomalies_fetch)
+    atrain = acmd.add_parser("train", help="run every analysis and write the results and figures")
+    atrain.set_defaults(func=_anomalies_train)
     return parser
 
 

@@ -252,3 +252,142 @@ def test_real_data_shape():
     stats = P.in_sample_stats(panel)
     assert stats["n"].gt(0).all()
     assert P.scalable(stats).size > 150
+
+
+# --- Phase 2: the statistics -------------------------------------------------------------------
+
+
+def synthetic_market(n_signals=40, seed=3, keep=(1.0, 0.75, 0.5)):
+    """Signals whose true mean is 1% in sample, then keep[1] and keep[2] of that afterwards."""
+    from dap.anomalies.periods import IN_SAMPLE, POST_PUB, POST_SAMPLE
+
+    rng = np.random.default_rng(seed)
+    span = months("1960-01", "2020-12")
+    rows, rets = [], []
+    for i in range(n_signals):
+        pub = int(rng.integers(1985, 2006))
+        end = pub - int(rng.integers(2, 5))
+        start = end - int(rng.integers(15, 25))
+        name = f"S{i:02d}"
+        rows.append(
+            {
+                "signal": name,
+                "kind": "predictor",
+                "pub_year": pub,
+                "sample_start": start,
+                "sample_end": end,
+                "osap_class": "1_clear",
+                "paper_return": 1.0 + rng.normal(0, 0.2),
+                "paper_t": 4.0 + rng.normal(0, 1),
+            }
+        )
+        year = span.year
+        mean = np.where(year <= end, keep[0], np.where(year <= pub, keep[1], keep[2]))
+        mean = np.where(year < start, keep[0], mean)
+        rets.append(
+            pd.DataFrame(
+                {
+                    "signal": name,
+                    "month": span,
+                    "ret": mean + rng.normal(0, 2, len(span)),
+                    "n_long": 100,
+                    "n_short": 100,
+                }
+            )
+        )
+    doc = pd.DataFrame(rows).set_index("signal")
+    returns = pd.concat(rets, ignore_index=True).assign(kind="predictor")
+    _ = (IN_SAMPLE, POST_SAMPLE, POST_PUB)
+    return doc, returns
+
+
+def test_decay_regression_recovers_a_known_drop():
+    from dap.anomalies import evaluate as E
+
+    doc, returns = synthetic_market()
+    panel = P.assign(returns, doc)
+    stats = P.in_sample_stats(panel)
+    scaled = P.scale(panel, stats, P.scalable(stats))
+    fit = E.decay(scaled, "ret_scaled")
+    # true values: -0.25 and -0.5 of the in-sample mean (which is about 1, but estimated)
+    assert fit["post_sample"]["coef"] == pytest.approx(-0.25, abs=0.08)
+    assert fit["post_pub"]["coef"] == pytest.approx(-0.5, abs=0.08)
+    assert fit["post_pub"]["t_month_cluster"] < -5
+    assert fit["post_pub"]["se_driscoll_kraay"] > 0
+    raw = E.decay(panel, "ret")
+    assert raw["post_pub"]["coef"] == pytest.approx(-0.5, abs=0.08)
+
+
+def test_no_decay_means_no_coefficient():
+    from dap.anomalies import evaluate as E
+
+    doc, returns = synthetic_market(keep=(1.0, 1.0, 1.0), seed=4)
+    panel = P.assign(returns, doc)
+    fit = E.decay(panel, "ret")
+    for x in ("post_sample", "post_pub"):
+        assert abs(fit[x]["t_month_cluster"]) < 3
+
+
+def test_multiple_testing_counts():
+    from dap.anomalies import evaluate as E
+
+    t = pd.Series([10.0, 6.0, 3.5, 2.5, 2.0, 0.5, -0.2, -4.0])
+    out = E.multiple_testing(t)
+    assert out["t_above_1_96"] == 5 and out["t_above_3"] == 3
+    # stricter corrections never pass more signals than looser ones
+    # Benjamini-Yekutieli is stricter than Benjamini-Hochberg, and Holm is stricter still than BH
+    assert out["benjamini_yekutieli"] <= out["benjamini_hochberg"] <= 5
+    assert out["holm"] <= out["benjamini_hochberg"]
+    assert out["holm"] >= 3
+    # the strongly negative one is significant, but in the wrong direction, so it never counts
+    assert E.multiple_testing(pd.Series([-10.0]))["benjamini_hochberg"] == 0
+
+
+def test_event_time_counts_each_signal_once_per_year():
+    from dap.anomalies import evaluate as E
+
+    span = months("1999-01", "2001-12")
+    doc, returns = make_panel(
+        {"A": (1990, 1995, 2000), "B": (1990, 1995, 2000)},
+        {"A": pd.Series(2.0, index=span), "B": pd.Series(0.0, index=span)},
+    )
+    panel = P.assign(returns, doc)
+    panel["ret_scaled"] = panel["ret"]
+    ev = {e["event_year"]: e for e in E.event_time(panel)}
+    assert sorted(ev) == [-1, 0, 1]
+    assert ev[0]["mean"] == pytest.approx(1.0) and ev[0]["signals"] == 2
+
+
+def test_analyse_runs_end_to_end_and_repeats_exactly():
+    from dap.anomalies.train import analyse
+
+    doc, returns = synthetic_market(n_signals=30, seed=5)
+    pdoc, preturns = synthetic_market(n_signals=6, seed=6, keep=(0.0, 0.0, 0.0))
+    pdoc.index = [f"P{i}" for i in range(len(pdoc))]
+    preturns["signal"] = preturns["signal"].map(
+        dict(zip(sorted(preturns.signal.unique()), pdoc.index, strict=True))
+    )
+    pdoc["kind"], preturns["kind"] = "placebo", "placebo"
+    full_doc = pd.concat([doc, pdoc]).assign(
+        authors="x", journal="x", cat_data="x", cat_economic="x"
+    )
+    all_returns = pd.concat([returns, preturns], ignore_index=True)
+
+    r1, table = analyse(full_doc, all_returns)
+    r2, _ = analyse(full_doc, all_returns)
+    assert r1 == r2
+    assert r1["data"]["predictors"] == 30 and r1["data"]["placebos"] == 6
+    assert r1["decay"]["scaled"]["post_pub"]["coef"] == pytest.approx(-0.5, abs=0.1)
+    assert set(table.kind) == {"predictor", "placebo"}
+    assert not table.loc[table.kind == "placebo", "scalable"].any()
+
+
+@pytest.mark.real_data
+@pytest.mark.skipif(not _real.exists(), reason="run `dap anomalies fetch` first")
+def test_committed_results_match_a_fresh_run():
+    from dap.anomalies.train import analyse, reports_dir
+    from dap.common.io import read_json
+
+    results, _ = analyse(*D.load())
+    committed = read_json(reports_dir() / "results.json")
+    assert results == committed
