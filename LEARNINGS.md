@@ -228,3 +228,28 @@ This turned out to be the most important decision so far.
   model, and a test checks that the fine-tuning sample never includes a test reviewer.
 - **Cache the slow part.** Like RoBERTa, the fine-tuned model's predictions are committed as ids and
   probabilities, so `dap sentiment train` still runs in a few minutes without PyTorch.
+
+## Do stock market anomalies survive publication? (6 Dec 2026)
+
+- **A finance project that isn't my order book.** I wanted something for quant roles that didn't repeat the C++
+  order book, so this one is monthly returns and statistics instead of ticks and matching. Open Source Asset
+  Pricing made it possible without a university data subscription: it rebuilds hundreds of published anomalies
+  and publishes the returns under CC BY 4.0.
+- **Pin the commit, not the release name.** The data lives on Hugging Face, where a branch can move. Every URL in
+  the manifest points at one commit, with the SHA256 of each file, so the numbers can't change under me.
+- **Replicate before you measure decay.** If my rebuilt in-sample returns had been much weaker than the papers',
+  a "decay" would just have been a bad rebuild. Checking against the papers' own t-stats first made the rest
+  believable.
+- **Old dates break things quietly.** statsmodels refused to cluster by month because months before 1970 become
+  negative numbers when you turn them into integers. Plain group codes fixed it.
+- **Build the factors from the same release.** Ken French's factor files are revised every month, so factor
+  alphas would drift every time someone re-ran this. Making the factors from the pinned release keeps everything
+  reproducible from one source, at the cost of a market factor without a risk-free rate.
+- **Check that a leakage test can fail.** My first look-ahead test for the real-time portfolio passed against code
+  I'd deliberately made leaky, because the shock it applied was too small to change any decision. I made it set
+  every future return to a huge loss, and now the broken code fails it.
+- **The answer I didn't expect was the best part.** I assumed a hindsight backtest looked good because it picks
+  winners with the future. Almost every anomaly passes that filter anyway, so it barely matters. What matters is
+  holding anomalies before they were published, and the extra diversification of holding all of them from the start.
+- **Be clear about what I didn't do.** I planned a value-weighted version and didn't build it, and nothing here
+  includes trading costs. Both are in the limitations rather than quietly left out.

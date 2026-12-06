@@ -1,7 +1,7 @@
 [project]
 name = "dap"
 version = "0.1.0"
-description = "Data analytics portfolio: avoidable hospital admissions across Australia, and a rebuilt sentiment evaluation"
+description = "Data analytics portfolio: avoidable hospital admissions across Australia, a rebuilt sentiment evaluation, and whether stock market anomalies survive publication"
 readme = "README.md"
 license = "MIT"
 authors = [{ name = "Akash Bhatnagar" }]
