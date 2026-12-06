@@ -32,3 +32,12 @@ def test_sentiment_readme_block_matches_results_json():
     assert sreadme.current_block() == sreadme.render(results), (
         "sentiment README results are stale: run `uv run dap sentiment train`"
     )
+
+
+def test_anomaly_readme_block_matches_results_json():
+    from dap.anomalies import readme as areadme
+
+    results = read_json(paths.reports_dir() / "anomalies" / "results.json")
+    assert areadme.current_block() == areadme.render(results), (
+        "anomaly README results are stale: run `uv run dap anomalies train`"
+    )

@@ -1,7 +1,7 @@
 [project]
 name = "dap"
 version = "0.1.0"
-description = "Data analytics portfolio: avoidable hospital admissions across Australia, and a rebuilt sentiment evaluation"
+description = "Data analytics portfolio: avoidable hospital admissions across Australia, a rebuilt sentiment evaluation, and whether stock market anomalies survive publication"
 readme = "README.md"
 license = "MIT"
 authors = [{ name = "Akash Bhatnagar" }]
@@ -16,12 +16,13 @@ dependencies = [
     "numpy>=2.0",
     "openpyxl>=3.1",
     "pandas>=2.2",
-    "pyarrow>=17",
+    "pyarrow>=26.0.1",
     "pyogrio>=0.10",
     "pyyaml>=6.0",
     "scikit-learn>=1.9.1",
     "shapely>=2.0",
     "spreg>=1.9.1",
+    "statsmodels>=0.15.0",
     "vadersentiment>=3.3.2",
 ]
 

@@ -43,5 +43,9 @@ def sentiment_manifest_path() -> Path:
     return data_dir() / "sentiment_manifest.yaml"
 
 
+def anomalies_manifest_path() -> Path:
+    return data_dir() / "anomalies_manifest.yaml"
+
+
 def vuln_manifest_path() -> Path:
     return data_dir() / "vuln_manifest.yaml"
