@@ -115,8 +115,9 @@ The tuned rule adds -1.0 to the log probability of negative and -0.2 to neutral,
 - Fine-tuning closes most of that gap, but not all of it. A small transformer fine-tuned on 20,000 of the
   training reviews beats zero-shot RoBERTa comfortably and lands just below TF-IDF, and the interval for that
   last difference only just misses zero. On reviews short enough to fit in its 128 tokens it's at least as good
-  as TF-IDF; on the longer ones, where it only sees the start, it falls well behind. So most of RoBERTa's gap was
-  the training data, and what's left looks like what I cut to make it run on a CPU.
+  as TF-IDF; on the longer ones, where it only sees the start, it falls well behind. So most of RoBERTa's gap looks
+  like the training data, but the fine-tuned model is also smaller and only reads the start of each review, so
+  this one comparison can't fully separate the data from the model.
 - Accuracy would have told the wrong story. Nearly four in five reviews are positive, so tuning VADER's
   thresholds lowers its accuracy while raising its macro-F1, because it starts finding some neutral reviews.
 - VADER's default thresholds call most negative reviews positive. It adds up word scores, so "good" in "a good

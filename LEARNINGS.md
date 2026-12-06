@@ -215,7 +215,8 @@ This turned out to be the most important decision so far.
 
 - **It answered the question I'd left open.** TF-IDF beat zero-shot RoBERTa, and I couldn't say whether that was
   the model or the training data. Fine-tuning a smaller transformer on the training reviewers closed most of the
-  gap, so it was mostly the data: a model trained on tweets doesn't know how food reviews talk.
+  gap, so it looks like it was mostly the data: a model trained on tweets doesn't know how food reviews talk.
+  The two models also differ in size and how much of each review they read, so one run can't fully prove it.
 - **A laptop CPU changes the experiment.** One pass over all of the training reviews would have taken about ten
   hours, so I used a stratified sample of 20,000, cut each review to 128 tokens, and timed a few batches first to
   check it would fit in under an hour. That makes it an uneven contest with TF-IDF, which saw everything, and I

@@ -90,8 +90,8 @@ The unit of analysis is the **SA3**, an ABS area of roughly 30,000 to 130,000 pe
   well it works.
 - A simple baseline goes a long way. Knowing just the state and how remote an area is explains a fair share of
   the variation. All the features and boosted trees add to that, but not by as much as I expected.
-- Which model is "best" depends on the scale. Ridge regression does best on the log scale but is unstable on
-  the rate scale, because when a remote region is held out it extrapolates and predicts rates several times too high.
+- Which model is "best" depends on the scale. Of the models without a state term, ridge regression does best on
+  the log scale (LightGBM with a state intercept beats it overall), but it's unstable on the rate scale, because when a remote region is held out it extrapolates and predicts rates several times too high.
   LightGBM has the opposite problem: trees can't predict above what they've seen, so it underestimates the most
   remote areas. I used LightGBM for the residual map and kept that caveat.
 - The spatial lag model looked great until I tested it honestly. Fitted on every area, it explains most of the

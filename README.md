@@ -86,8 +86,8 @@ and paired bootstrap intervals, after removing duplicate reviews and splitting b
 and the interval for the difference is well clear of zero. But a plain TF-IDF and logistic regression model trained
 on the reviews beats RoBERTa, which was trained on tweets and used as is. Tuning or recalibrating RoBERTa's
 scores on validation barely helps, because its sense of "neutral" doesn't match a three-star rating. Fine-tuning a
-small transformer on the reviews closes most of that gap, which says the training data mattered more than the
-model. Accuracy would have told the wrong story too, because nearly four in five reviews are positive.
+small transformer on the reviews closes most of that gap, which suggests the training data mattered more than
+the model, though the two transformers differ in other ways too. Accuracy would have told the wrong story too, because nearly four in five reviews are positive.
 
 The full write-up is in the [project README](projects/sentiment-analysis).
 
