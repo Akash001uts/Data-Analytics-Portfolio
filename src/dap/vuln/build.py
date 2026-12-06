@@ -23,8 +23,14 @@ from dap.vuln.fetch import history_path
 log = logging.getLogger(__name__)
 
 AS_PUBLISHED_DAYS = 7  # a v5 record first committed more than a week after publication is flagged
-# Exploit archives: a link to one in the as-published record means the exploit was already public
-EXPLOIT_DOMAINS = ("exploit-db.com", "packetstormsecurity.com")
+# Exploit archives: a link to one in the as-published record means the exploit was already public.
+# Packet Storm moved to packetstorm.news in 2024, and its old file host is packetstormsecurity.net.
+EXPLOIT_DOMAINS = (
+    "exploit-db.com",
+    "packetstormsecurity.com",
+    "packetstormsecurity.net",
+    "packetstorm.news",
+)
 
 
 def has_exploit_ref(domains) -> bool:

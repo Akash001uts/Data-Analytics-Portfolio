@@ -332,6 +332,8 @@ def test_exploit_links_are_recognised():
 
     assert has_exploit_ref(["exploit-db.com"])
     assert has_exploit_ref(["example.com", "packetstormsecurity.com"])
+    assert has_exploit_ref(["packetstorm.news"])
+    assert has_exploit_ref(["dl.packetstormsecurity.net"])
     assert not has_exploit_ref(["notexploit-db.com", "github.com"])
     assert not has_exploit_ref([])
 
