@@ -4,19 +4,9 @@
 ![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-I'm a uni student studying data analytics, and this is where I keep my data projects. The first version of this
-repo had three projects I made while I was learning: customer segmentation, sentiment analysis and an LSTM stock
-forecast. Looking back at them, they mostly followed well-known tutorials, they didn't report proper metrics, and a
-couple of them had real bugs. So I rebuilt it around projects where I ask my own question, use real open data, and
-check my work properly. The old version is still at the [`v1-coursework`](https://github.com/Akash001uts/Data-Analytics-Portfolio/tree/v1-coursework)
-tag if you want to see where I started.
+I study data analytics at UTS. These four projects use public data to answer questions about health, sentiment, markets and security.
 
-| Project | The question | Status |
-| --- | --- | --- |
-| [Avoidable hospital admissions](projects/avoidable-hospitalisations) | Which parts of Australia have more potentially preventable hospital admissions than you'd expect from their social and access profile? | Done, with an [interactive map](https://akash001uts.github.io/Data-Analytics-Portfolio/) |
-| [Sentiment analysis, redone](projects/sentiment-analysis) | When you measure it properly, how much better is a transformer than simple baselines at reading food reviews? | Done |
-| [Do stock market anomalies survive publication?](projects/anomaly-decay) | How much of a published stock market anomaly's return is still there after the paper comes out, and how far off is a backtest that knows the future? | Done |
-| [Which vulnerabilities get exploited?](projects/vulnerability-exploitation) | On the day a CVE is published, can you predict whether it'll be exploited in the wild within a year, and does CVSS help? | Done, with a [pandas, Polars and DuckDB benchmark](projects/vulnerability-exploitation/benchmarks.md) |
+[Explore the interactive hospital admissions map](https://akash001uts.github.io/Data-Analytics-Portfolio/)
 
 ## At a glance
 
@@ -32,6 +22,13 @@ tag if you want to see where I started.
 Every number above comes from the projects' `results.json` files, and each project README explains the conditions
 behind it, including what's wrong with it. It all reruns on a normal laptop from public data; see
 [Running it step by step](#running-it-step-by-step).
+
+| Project | The question | Status |
+| --- | --- | --- |
+| [Avoidable hospital admissions](projects/avoidable-hospitalisations) | Which parts of Australia have more potentially preventable hospital admissions than you'd expect from their social and access profile? | Done, with an [interactive map](https://akash001uts.github.io/Data-Analytics-Portfolio/) |
+| [Sentiment analysis, redone](projects/sentiment-analysis) | When you measure it properly, how much better is a transformer than simple baselines at reading food reviews? | Done |
+| [Do stock market anomalies survive publication?](projects/anomaly-decay) | How much of a published stock market anomaly's return is still there after the paper comes out, and how far off is a backtest that knows the future? | Done |
+| [Which vulnerabilities get exploited?](projects/vulnerability-exploitation) | On the day a CVE is published, can you predict whether it'll be exploited in the wild within a year, and does CVSS help? | Done, with a [pandas, Polars and DuckDB benchmark](projects/vulnerability-exploitation/benchmarks.md) |
 
 ## Quick start
 
@@ -129,6 +126,13 @@ which is also where pandas stopped keeping up and DuckDB and Polars took over.
 The full write-up, with the results tables, is in the [project README](projects/vulnerability-exploitation).
 
 ## What I've learnt
+
+The first version of this
+repo had three projects I made while I was learning: customer segmentation, sentiment analysis and an LSTM stock
+forecast. Looking back at them, they mostly followed well-known tutorials, they didn't report proper metrics, and a
+couple of them had real bugs. So I rebuilt it around projects where I ask my own question, use real open data, and
+check my work properly. The old version is still at the [`v1-coursework`](https://github.com/Akash001uts/Data-Analytics-Portfolio/tree/v1-coursework)
+tag if you want to see where I started.
 
 I keep a running log in [LEARNINGS.md](LEARNINGS.md). The short version:
 
