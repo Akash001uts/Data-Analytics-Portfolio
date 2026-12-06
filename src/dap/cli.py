@@ -1,4 +1,4 @@
-"""Command line entry point: `dap health ...` and `dap sentiment ...`."""
+"""Command line entry point: `dap health ...`, `dap sentiment ...` and `dap anomalies ...`."""
 
 import argparse
 import logging
@@ -134,6 +134,40 @@ def _sentiment_train(args: argparse.Namespace) -> int:
     return 0
 
 
+def _anomalies_fetch(args: argparse.Namespace) -> int:
+    from dap.health.fetch import fetch_all
+
+    manifest = load_manifest(args.manifest or paths.anomalies_manifest_path())
+    raw = Path(args.raw_dir) if args.raw_dir else paths.raw_dir()
+    try:
+        done = fetch_all(manifest, raw, force=args.force)
+    except ManifestMismatch as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    for sid, path in done.items():
+        print(f"ok  {sid:32} {path}")
+    return 0
+
+
+def _anomalies_train(args: argparse.Namespace) -> int:
+    from dap.anomalies.train import train
+
+    try:
+        out = train()
+    except FileNotFoundError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    for key in ("results", "signals"):
+        print(f"wrote {out[key]}")
+    for f in out["figures"]:
+        print(f"wrote {f}")
+    d = out["stats"]["decay"]["scaled"]
+    for x in ("post_sample", "post_pub"):
+        c = d[x]
+        print(f"{x:12} {c['coef']:+.3f}  t (month cluster) {c['t_month_cluster']:.2f}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="dap", description=__doc__)
     parser.add_argument("-v", "--verbose", action="store_true", help="log progress")
@@ -183,6 +217,20 @@ def build_parser() -> argparse.ArgumentParser:
     tune.set_defaults(func=_sentiment_finetune)
     strain = scmd.add_parser("train", help="fit the baselines, evaluate everything, write results")
     strain.set_defaults(func=_sentiment_train)
+
+    anomalies = projects.add_parser("anomalies", help="anomaly decay project")
+    acmd = anomalies.add_subparsers(dest="command", required=True)
+    afetch = acmd.add_parser(
+        "fetch", help="download the Open Source Asset Pricing files and check them"
+    )
+    afetch.add_argument(
+        "--manifest", type=Path, help="manifest file (default: data/anomalies_manifest.yaml)"
+    )
+    afetch.add_argument("--raw-dir", help="where raw files go (default: data/raw)")
+    afetch.add_argument("--force", action="store_true", help="download again even if verified")
+    afetch.set_defaults(func=_anomalies_fetch)
+    atrain = acmd.add_parser("train", help="run every analysis and write the results and figures")
+    atrain.set_defaults(func=_anomalies_train)
     return parser
 
 

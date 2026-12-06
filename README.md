@@ -13,6 +13,7 @@ tag if you want to see where I started.
 | --- | --- | --- |
 | [Avoidable hospital admissions](projects/avoidable-hospitalisations) | Which parts of Australia have more potentially preventable hospital admissions than you'd expect from their social and access profile? | Done, with an [interactive map](https://akash001uts.github.io/Data-Analytics-Portfolio/) |
 | [Sentiment analysis, redone](projects/sentiment-analysis) | When you measure it properly, how much better is a transformer than simple baselines at reading food reviews? | Done |
+| [Do stock market anomalies survive publication?](projects/anomaly-decay) | How much of a published stock market anomaly's return is still there after the paper comes out, and how far off is a backtest that knows the future? | Done |
 
 ## Quick start
 
@@ -72,6 +73,24 @@ model. Accuracy would have told the wrong story too, because nearly four in five
 
 The full write-up is in the [project README](projects/sentiment-analysis).
 
+## Do stock market anomalies survive publication?
+
+Finance papers have published hundreds of "anomalies", simple rules for picking US stocks that earned more than
+they should have in the paper's sample. Using Open Source Asset Pricing's rebuilds of them, I measured how much of
+each one's return was still there after the paper came out, and what a backtest that knows the future does to the
+picture.
+
+![Average return of the anomalies by year relative to publication, scaled by each one's return in the original sample](reports/anomalies/figures/02_event_time.png)
+
+**Why it's interesting:** the average anomaly loses about half its return after publication, close to what
+McLean and Pontiff found ten years ago, and that holds after a time trend, a six-factor adjustment and several
+other checks. Then I built a portfolio that only invests in anomalies once they're published and only on past data,
+and compared it with a hindsight backtest. I expected the cheat to be picking winners with the future. It
+wasn't: almost all of the gap comes from holding anomalies before anyone had published them, and mostly because
+that lets the backtest hold far more of them at once, which makes it much less volatile.
+
+The full write-up, with the results tables, is in the [project README](projects/anomaly-decay).
+
 ## What I've learnt
 
 I keep a running log in [LEARNINGS.md](LEARNINGS.md). The short version:
@@ -89,6 +108,9 @@ I keep a running log in [LEARNINGS.md](LEARNINGS.md). The short version:
   split made every model look better than it is. Holding out whole regions at a time gave more honest scores.
 - **Measure the claim you're making.** Measured properly, RoBERTa is better than VADER, but a plain TF-IDF model
   trained on the reviews beats them both.
+- **Check that a leakage test can fail.** My first look-ahead test for the anomaly backtest passed against code
+  that leaked, because it changed the future one month too late. I only found out by putting the leak in on
+  purpose.
 
 ## Running it step by step
 
@@ -183,15 +205,26 @@ Everything here runs on a normal laptop, with no GPU and no accounts to sign up 
    `uv run dap sentiment transformer` (about 25 minutes on a laptop CPU). The fine-tuned DistilRoBERTa is cached
    the same way; `uv run dap sentiment finetune` redoes it (about 50 minutes).
 
-9. **Open the notebooks.** They're already run, so you can read them on GitHub. To run them yourself:
+9. **The anomaly project.**
 
    ```
-   uv sync --group notebooks
-   uv run jupyter lab projects
+   uv run dap anomalies fetch
+   uv run dap anomalies train
    ```
 
-   The health notebooks are in `projects/avoidable-hospitalisations/notebooks` and the sentiment one is in
-   `projects/sentiment-analysis/notebooks`.
+   The first downloads about 27 MB from Open Source Asset Pricing's Hugging Face repo, pinned to one commit. The
+   second runs every analysis, writes `reports/anomalies/` and updates the project README's numbers (about a
+   minute, most of it the bootstrap).
+
+10. **Open the notebooks.** They're already run, so you can read them on GitHub. To run them yourself:
+
+    ```
+    uv sync --group notebooks
+    uv run jupyter lab projects
+    ```
+
+    The health notebooks are in `projects/avoidable-hospitalisations/notebooks`, the sentiment one is in
+    `projects/sentiment-analysis/notebooks`, and the anomaly one is in `projects/anomaly-decay/notebooks`.
 
 ### If something goes wrong
 
@@ -211,13 +244,16 @@ Everything here runs on a normal laptop, with no GPU and no accounts to sign up 
 projects/
   avoidable-hospitalisations/   the write-up, notebooks, and data.md (every source and check)
   sentiment-analysis/           the write-up and its notebook
+  anomaly-decay/                the write-up and its notebook
 src/dap/                        the shared Python code, so tests and notebooks can import it
   common/                       file paths, seeds, and the data manifest checker
   health/                       downloading, cleaning, the feature allowlist, spatial stats, models and CV
   sentiment/                    parsing and deduping the reviews, VADER, TF-IDF, the two transformers, evaluation
+  anomalies/                    periods, the decay regressions, multiple testing, factors and the real-time backtest
 tests/                          pytest tests, plus tiny made-up data in tests/fixtures
 data/manifest.yaml              where every health data file comes from, with its size and SHA256 (the data itself isn't in git)
 data/sentiment_manifest.yaml    the same for the review data
+data/anomalies_manifest.yaml    the same for the anomaly data
 reports/                        generated outputs: results.json, figures, the interactive map, the transformer caches
 LEARNINGS.md                    what I've learnt and got wrong along the way
 ```
@@ -247,6 +283,10 @@ reviews", WWW 2013. The transformer is CardiffNLP's
 [`twitter-roberta-base-sentiment-latest`](https://huggingface.co/cardiffnlp/twitter-roberta-base-sentiment-latest)
 (CC BY 4.0), and the one I fine-tuned is
 [`distilroberta-base`](https://huggingface.co/distilbert/distilroberta-base) (Apache 2.0), both pinned to one commit.
+
+The anomaly data is from Andrew Y. Chen and Tom Zimmermann, "Open Source Cross-Sectional Asset Pricing", *Critical
+Finance Review* (2022), release 2026.10 from [openassetpricing.com](https://www.openassetpricing.com/), used under
+CC BY 4.0.
 
 ## Licence
 

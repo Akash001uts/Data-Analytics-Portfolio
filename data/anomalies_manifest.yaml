@@ -1,0 +1,48 @@
+# Data manifest for the anomaly decay project. `dap anomalies fetch` downloads and checks it.
+# Recorded 2026-12-05. Every file is from one Open Source Asset Pricing release, and every URL points at a fixed
+# commit of the Hugging Face dataset (not the release branch), so the bytes can't change under me.
+
+version: 1
+retrieved: 2026-12-05
+raw_dir: data/raw
+
+sources:
+
+  - id: osap_signal_doc
+    title: Open Source Asset Pricing signal documentation (release 2026.10)
+    publisher: Andrew Y. Chen and Tom Zimmermann, Open Source Asset Pricing
+    url: https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/dd1054254c4501776432caa6d7ce5ecd9586f6a9/SignalDoc.csv
+    file: SignalDoc.csv
+    bytes: 183100
+    sha256: 0ceb11020c2138c2477b732948beaac2e67ccaad8428753e3a79af2bb5ea0178
+    licence: CC BY 4.0
+    citation: &osap >-
+      A. Y. Chen and T. Zimmermann. Open Source Cross-Sectional Asset Pricing. Critical Finance Review 11(2), 2022.
+    format: >-
+      CSV, one row per signal (212 predictors, 114 placebos, 5 dropped): acronym, publication year, the paper's
+      sample start and end years, its reported return and t-stat, and OSAP's own replication verdict.
+
+  - id: osap_predictor_ports
+    title: Monthly portfolio returns for the 212 predictors, original-paper method (release 2026.10)
+    publisher: Andrew Y. Chen and Tom Zimmermann, Open Source Asset Pricing
+    url: https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/dd1054254c4501776432caa6d7ce5ecd9586f6a9/Portfolios/Full%20Sets%20OP/PredictorPortsFull.parquet
+    file: PredictorPortsFull.parquet
+    bytes: 18651119
+    sha256: 76599d94beab94cc8973d8a126e8efbed98ee79f677738c55b2389f17387ba96
+    licence: CC BY 4.0
+    citation: *osap
+    format: >-
+      Parquet, long format: signalname, port ('01' to '10' and 'LS'), date (month end), ret (monthly %, the
+      long-short leg signed so the paper's predicted direction is positive), signallag, Nlong, Nshort.
+      US stocks (CRSP), January 1926 to December 2025.
+
+  - id: osap_placebo_ports
+    title: Monthly portfolio returns for the 114 placebo signals, original-paper method (release 2026.10)
+    publisher: Andrew Y. Chen and Tom Zimmermann, Open Source Asset Pricing
+    url: https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/dd1054254c4501776432caa6d7ce5ecd9586f6a9/Portfolios/Full%20Sets%20OP/PlaceboPortsFull.parquet
+    file: PlaceboPortsFull.parquet
+    bytes: 7936539
+    sha256: 8dc456ba220c4baf41d087a6997a1706fea8426bdfb1a10e035023828a2e1911
+    licence: CC BY 4.0
+    citation: *osap
+    format: Same layout as osap_predictor_ports.
