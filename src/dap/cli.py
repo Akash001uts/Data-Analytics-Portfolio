@@ -1,4 +1,4 @@
-"""Command line entry point: `dap health ...` and `dap sentiment ...`."""
+"""Command line entry point: `dap health ...`, `dap sentiment ...` and `dap vuln ...`."""
 
 import argparse
 import logging
@@ -134,6 +134,55 @@ def _sentiment_train(args: argparse.Namespace) -> int:
     return 0
 
 
+def _vuln_fetch(args: argparse.Namespace) -> int:
+    from dap.vuln.fetch import fetch_all
+
+    manifest = load_manifest(args.manifest or paths.vuln_manifest_path())
+    raw = Path(args.raw_dir) if args.raw_dir else paths.raw_dir()
+    interim = Path(args.interim_dir) if args.interim_dir else None
+    try:
+        done = fetch_all(
+            manifest,
+            raw,
+            only=args.only,
+            force=args.force,
+            record_checksums=args.write_checksums,
+            interim=interim,
+        )
+    except ManifestMismatch as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    for sid, path in done.items():
+        print(f"ok  {sid:32} {path}")
+    return 0
+
+
+def _vuln_build(args: argparse.Namespace) -> int:
+    from dap.vuln.build import build
+
+    try:
+        out = build(
+            manifest_path=args.manifest,
+            raw_dir=Path(args.raw_dir) if args.raw_dir else None,
+            interim=Path(args.interim_dir) if args.interim_dir else None,
+            processed=Path(args.processed_dir) if args.processed_dir else None,
+            reports=Path(args.reports_dir) if args.reports_dir else None,
+        )
+    except FileNotFoundError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    print(f"wrote {out['table']}")
+    print(f"wrote {out['epss']}")
+    print(f"wrote {out['summary']}")
+    s = out["stats"]
+    print(f"{s['cves_as_published']} CVEs as first published; EPSS {s['epss']['rows']:,} rows")
+    for split, x in sorted(s["by_split"].items()):
+        print(
+            f"{split:9} KEV {x['kev_365']:5} of {x['kev_eligible']:7}   Exploit-DB {x['edb_365']:5}"
+        )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="dap", description=__doc__)
     parser.add_argument("-v", "--verbose", action="store_true", help="log progress")
@@ -183,6 +232,32 @@ def build_parser() -> argparse.ArgumentParser:
     tune.set_defaults(func=_sentiment_finetune)
     strain = scmd.add_parser("train", help="fit the baselines, evaluate everything, write results")
     strain.set_defaults(func=_sentiment_train)
+    vuln = projects.add_parser("vuln", help="vulnerability exploitation project")
+    vcmd = vuln.add_subparsers(dest="command", required=True)
+    vfetch = vcmd.add_parser(
+        "fetch", help="download and check the CVE, KEV, Exploit-DB and EPSS data"
+    )
+    vfetch.add_argument("--manifest", type=Path, help="default: data/vuln_manifest.yaml")
+    vfetch.add_argument("--raw-dir", help="where raw files go (default: data/raw)")
+    vfetch.add_argument(
+        "--interim-dir", help="where record histories go (default: data/interim/vuln)"
+    )
+    vfetch.add_argument("--only", nargs="+", metavar="ID", help="fetch only these source ids")
+    vfetch.add_argument("--force", action="store_true", help="download again even if verified")
+    vfetch.add_argument(
+        "--write-checksums",
+        action="store_true",
+        help="maintainer only: try every EPSS day and rewrite the checksum list",
+    )
+    vfetch.set_defaults(func=_vuln_fetch)
+    vbuild = vcmd.add_parser("build", help="build the CVE table and the EPSS Parquet dataset")
+    vbuild.add_argument("--manifest", type=Path, help="default: data/vuln_manifest.yaml")
+    vbuild.add_argument("--raw-dir", help="default: data/raw")
+    vbuild.add_argument("--interim-dir", help="default: data/interim/vuln")
+    vbuild.add_argument("--processed-dir", help="default: data/processed/vuln")
+    vbuild.add_argument("--reports-dir", help="default: reports/vuln")
+    vbuild.set_defaults(func=_vuln_build)
+
     return parser
 
 

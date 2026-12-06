@@ -31,3 +31,12 @@ jobs:
 
       - name: Smoke pipeline on fixtures
         run: uv run dap -v health fetch --manifest tests/fixtures/manifest.yaml --raw-dir "$RUNNER_TEMP/raw"
+
+      - name: Smoke vulnerability pipeline on fixtures
+        run: |
+          uv run python tests/fixtures/make_vuln_fixtures.py "$RUNNER_TEMP/vfx/src"
+          uv run dap -v vuln fetch --manifest "$RUNNER_TEMP/vfx/src/vuln_manifest.yaml" \
+            --raw-dir "$RUNNER_TEMP/vfx/raw" --interim-dir "$RUNNER_TEMP/vfx/interim"
+          uv run dap -v vuln build --manifest "$RUNNER_TEMP/vfx/src/vuln_manifest.yaml" \
+            --raw-dir "$RUNNER_TEMP/vfx/raw" --interim-dir "$RUNNER_TEMP/vfx/interim" \
+            --processed-dir "$RUNNER_TEMP/vfx/processed" --reports-dir "$RUNNER_TEMP/vfx/reports"

@@ -2,6 +2,10 @@
 
 Pinned sources are checked by size and SHA256. Volatile sources (live APIs) have no stable hash, so
 they are checked against the record counts in their `expect` block instead (see dap.health.fetch).
+
+Two more kinds are used by the vulnerability project (see dap.vuln.fetch). A `git` source is a
+repository pinned to a commit, checked by that commit's tree hash. A `series` source is one file per
+day from a URL template, each checked against a committed checksum list.
 """
 
 import hashlib
@@ -39,6 +43,7 @@ class Source:
     sha256: str | None = None
     bytes: int | None = None
     volatile: bool = False
+    kind: str = "file"
     expect: dict[str, Any] = field(default_factory=dict)
     pin: dict[str, Any] = field(default_factory=dict)
     extra: dict[str, Any] = field(default_factory=dict)
@@ -47,17 +52,59 @@ class Source:
         return Path(raw_dir) / self.id / self.file
 
 
-_KNOWN = {"id", "url", "file", "licence", "title", "sha256", "bytes", "volatile", "expect", "pin"}
+_KNOWN = {
+    "id",
+    "url",
+    "file",
+    "licence",
+    "title",
+    "sha256",
+    "bytes",
+    "volatile",
+    "expect",
+    "pin",
+    "kind",
+}
+KINDS = ("file", "git", "series")
+
+
+def _is_hex(value: Any, length: int) -> bool:
+    return isinstance(value, str) and len(value) == length and set(value) <= _HEX
+
+
+def _check_git(entry: dict[str, Any]) -> None:
+    for key in ("commit", "tree"):
+        if not _is_hex(entry.get(key), 40):
+            raise ManifestError(f"git source {entry['id']!r} needs a lowercase 40-character {key}")
+
+
+def _check_series(entry: dict[str, Any]) -> None:
+    if "{date}" not in str(entry.get("url_template", "")):
+        raise ManifestError(
+            f"series source {entry['id']!r} needs a url_template containing {{date}}"
+        )
+    for key in ("start", "end", "checksums"):
+        if not entry.get(key):
+            raise ManifestError(f"series source {entry['id']!r} needs {key!r}")
 
 
 def _parse_source(entry: dict[str, Any]) -> Source:
     missing = [k for k in ("id", "url", "file", "licence") if not entry.get(k)]
     if missing:
         raise ManifestError(f"source {entry.get('id', '?')!r} is missing {missing}")
+    kind = entry.get("kind", "file")
+    if kind not in KINDS:
+        raise ManifestError(
+            f"source {entry['id']!r} has unknown kind {kind!r}; expected one of {KINDS}"
+        )
     volatile = bool(entry.get("volatile", False))
     sha = entry.get("sha256")
-    if not volatile:
-        if not (isinstance(sha, str) and len(sha) == 64 and set(sha) <= _HEX):
+    if kind == "git":
+        _check_git(entry)
+    elif kind == "series":
+        _check_series(entry)
+    elif not volatile:
+        if not _is_hex(sha, 64):
             raise ManifestError(f"source {entry['id']!r} needs a lowercase 64-character sha256")
         if not isinstance(entry.get("bytes"), int):
             raise ManifestError(f"source {entry['id']!r} needs an integer byte count")
@@ -72,6 +119,7 @@ def _parse_source(entry: dict[str, Any]) -> Source:
         sha256=sha,
         bytes=entry.get("bytes"),
         volatile=volatile,
+        kind=kind,
         expect=dict(entry.get("expect") or {}),
         pin=dict(entry.get("pin") or {}),
         extra={k: v for k, v in entry.items() if k not in _KNOWN},
