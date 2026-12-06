@@ -171,12 +171,14 @@ def load_all() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
 
 
 def train(out_dir: Path | None = None) -> dict:
-    from dap.anomalies import figures
+    from dap.anomalies import figures, readme
 
     results, table = analyse(*load_all())
     out = Path(out_dir or reports_dir())
     results_path = out / "results.json"
     write_json(results_path, results)
+    if out_dir is None:
+        readme.update(results)
     signals_path = write_signals(table, out / "signals.csv")
     figs = figures.make_all(results, table, out / "figures")
     return {"results": results_path, "signals": signals_path, "figures": figs, "stats": results}
