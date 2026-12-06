@@ -183,6 +183,24 @@ def _vuln_build(args: argparse.Namespace) -> int:
     return 0
 
 
+def _vuln_train(args: argparse.Namespace) -> int:
+    from dap.vuln.train import train
+
+    try:
+        out = train()
+    except FileNotFoundError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    print(f"wrote {out['results']}")
+    for f in out["figures"]:
+        print(f"wrote {f}")
+    for key, r in out["stats"]["labels"].items():
+        for slice_name in ("all", "after_7d"):
+            m = r["test"][slice_name]["models"]["main"]["recall_top_1pct"]
+            print(f"{key:4} {slice_name:9} main model recall in the top 1%: {m['estimate']:.3f}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="dap", description=__doc__)
     parser.add_argument("-v", "--verbose", action="store_true", help="log progress")
@@ -257,6 +275,8 @@ def build_parser() -> argparse.ArgumentParser:
     vbuild.add_argument("--processed-dir", help="default: data/processed/vuln")
     vbuild.add_argument("--reports-dir", help="default: reports/vuln")
     vbuild.set_defaults(func=_vuln_build)
+    vtrain = vcmd.add_parser("train", help="fit the models, score the test year, write results")
+    vtrain.set_defaults(func=_vuln_train)
 
     return parser
 
