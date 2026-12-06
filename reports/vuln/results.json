@@ -1,0 +1,5113 @@
+{
+  "labels": {
+    "edb": {
+      "calibration_test": {
+        "n": [
+          4352,
+          4352,
+          4352,
+          4352,
+          4352,
+          4351,
+          4351,
+          4351,
+          4351,
+          4351
+        ],
+        "observed": [
+          0.002068,
+          0.001379,
+          0.003217,
+          0.002528,
+          0.003217,
+          0.003447,
+          0.007355,
+          0.009653,
+          0.0154,
+          0.05102
+        ],
+        "predicted": [
+          4.961e-05,
+          0.0001256,
+          0.0002125,
+          0.0003412,
+          0.0005317,
+          0.0008954,
+          0.001564,
+          0.002799,
+          0.005895,
+          0.03398
+        ]
+      },
+      "counts": {
+        "test": {
+          "cves": 43515,
+          "positives": 432
+        },
+        "train": {
+          "cves": 110796,
+          "positives": 1508
+        },
+        "validate": {
+          "cves": 19675,
+          "positives": 83
+        }
+      },
+      "epss_models_test": {
+        "v2023.03.01": 9752,
+        "v2025.03.14": 33681
+      },
+      "explain": {
+        "lightgbm_importance": [
+          [
+            "numbers__exploit_ref_at_publication",
+            0.2389
+          ],
+          [
+            "categories__cna_mitre",
+            0.06582
+          ],
+          [
+            "words__php",
+            0.01819
+          ],
+          [
+            "numbers__description_words",
+            0.01235
+          ],
+          [
+            "words__remote",
+            0.0107
+          ],
+          [
+            "numbers__cvss_score",
+            0.01033
+          ],
+          [
+            "words__and",
+            0.008643
+          ],
+          [
+            "numbers__n_domains",
+            0.006687
+          ],
+          [
+            "words__was",
+            0.006343
+          ],
+          [
+            "words__before",
+            0.005893
+          ],
+          [
+            "words__overflow",
+            0.005757
+          ],
+          [
+            "words__parameter",
+            0.005643
+          ],
+          [
+            "words__cgi",
+            0.005589
+          ],
+          [
+            "words__vulnerability",
+            0.005548
+          ],
+          [
+            "words__function",
+            0.005548
+          ]
+        ],
+        "logistic_weights": {
+          "highest": [
+            [
+              "words__bf",
+              4.269
+            ],
+            [
+              "words__clinic",
+              3.744
+            ],
+            [
+              "words__contact",
+              3.512
+            ],
+            [
+              "words__webmin",
+              3.15
+            ],
+            [
+              "words__requests",
+              3.016
+            ],
+            [
+              "words__map",
+              2.966
+            ],
+            [
+              "words__cgi",
+              2.959
+            ],
+            [
+              "words__device manager",
+              2.947
+            ],
+            [
+              "words__gl",
+              2.928
+            ],
+            [
+              "words__tracker",
+              2.861
+            ],
+            [
+              "words__mybb",
+              2.804
+            ],
+            [
+              "words__bank",
+              2.785
+            ],
+            [
+              "words__backup",
+              2.714
+            ],
+            [
+              "words__compact",
+              2.699
+            ],
+            [
+              "words__discovered on",
+              2.679
+            ]
+          ],
+          "lowest": [
+            [
+              "words__function",
+              -3.651
+            ],
+            [
+              "words__app",
+              -3.246
+            ],
+            [
+              "categories__cna_talos",
+              -2.736
+            ],
+            [
+              "words__to sql",
+              -2.555
+            ],
+            [
+              "words__netgear",
+              -2.543
+            ],
+            [
+              "words__totolink",
+              -2.426
+            ],
+            [
+              "words__the component",
+              -2.331
+            ],
+            [
+              "words__authenticated attacker",
+              -2.298
+            ],
+            [
+              "categories__cna_twcert",
+              -2.289
+            ],
+            [
+              "words__before allows",
+              -2.269
+            ],
+            [
+              "words__id parameter",
+              -2.223
+            ],
+            [
+              "words__java",
+              -2.148
+            ],
+            [
+              "words__suite",
+              -2.114
+            ],
+            [
+              "words__ox",
+              -2.097
+            ],
+            [
+              "words__2022",
+              -2.06
+            ]
+          ]
+        }
+      },
+      "name": "Public exploit (Exploit-DB within 365 days)",
+      "no_score_check_validate": {
+        "never_scoring_cna": {
+          "cves": 6308,
+          "per_1000": 4.597,
+          "positives": 29
+        },
+        "usually_scoring_cna_no_score": {
+          "cves": 372,
+          "per_1000": 2.688,
+          "positives": 1
+        },
+        "usually_scoring_cna_scored": {
+          "cves": 12995,
+          "per_1000": 4.078,
+          "positives": 53
+        }
+      },
+      "test": {
+        "after_7d": {
+          "cves": 43219,
+          "differences": {
+            "cvss_bands minus lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": -0.002356,
+                "ci_low": -0.01783,
+                "estimate": -0.006498
+              },
+              "recall_rule_workload": {
+                "ci_high": -0.03801,
+                "ci_low": -0.1568,
+                "estimate": -0.09621
+              },
+              "recall_top_1pct": {
+                "ci_high": -0.03192,
+                "ci_low": -0.1308,
+                "estimate": -0.07851
+              }
+            },
+            "cvss_bands minus logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": -0.005149,
+                "ci_low": -0.04302,
+                "estimate": -0.01815
+              },
+              "recall_rule_workload": {
+                "ci_high": -0.07852,
+                "ci_low": -0.2119,
+                "estimate": -0.1477
+              },
+              "recall_top_1pct": {
+                "ci_high": -0.02875,
+                "ci_low": -0.1197,
+                "estimate": -0.07116
+              }
+            },
+            "lightgbm minus epss": {
+              "average_precision": {
+                "ci_high": 0.01464,
+                "ci_low": -0.0009115,
+                "estimate": 0.004032
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.08633,
+                "ci_low": -0.07941,
+                "estimate": 0.007353
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.07354,
+                "ci_low": -0.02963,
+                "estimate": 0.02206
+              }
+            },
+            "lightgbm minus lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.002353,
+                "ci_low": -0.002883,
+                "estimate": 7.748e-05
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.05386,
+                "ci_low": -0.02439,
+                "estimate": 0.01471
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.0,
+                "ci_low": -0.05299,
+                "estimate": -0.02206
+              }
+            },
+            "lightgbm minus lightgbm_no_e": {
+              "average_precision": {
+                "ci_high": 0.004736,
+                "ci_low": 0.0001221,
+                "estimate": 0.001364
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.0547,
+                "ci_low": -0.007248,
+                "estimate": 0.02206
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.03279,
+                "ci_low": -0.01639,
+                "estimate": 0.007353
+              }
+            },
+            "lightgbm minus logistic": {
+              "average_precision": {
+                "ci_high": -0.001085,
+                "ci_low": -0.0364,
+                "estimate": -0.01376
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.01682,
+                "ci_low": -0.1091,
+                "estimate": -0.04412
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.006809,
+                "ci_low": -0.0803,
+                "estimate": -0.03676
+              }
+            },
+            "logistic minus epss": {
+              "average_precision": {
+                "ci_high": 0.04648,
+                "ci_low": 0.002899,
+                "estimate": 0.01779
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.1338,
+                "ci_low": -0.02921,
+                "estimate": 0.05147
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1177,
+                "ci_low": 0.0,
+                "estimate": 0.05882
+              }
+            },
+            "logistic minus logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.008159,
+                "ci_low": -0.0003563,
+                "estimate": 0.002186
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.06838,
+                "ci_low": -0.04196,
+                "estimate": 0.007353
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.05442,
+                "ci_low": -0.0001656,
+                "estimate": 0.02206
+              }
+            },
+            "logistic minus logistic_no_e": {
+              "average_precision": {
+                "ci_high": 0.00304,
+                "ci_low": -0.0002618,
+                "estimate": 0.0007632
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.02291,
+                "ci_low": -0.03473,
+                "estimate": -0.007353
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.05036,
+                "ci_low": 0.0,
+                "estimate": 0.01471
+              }
+            },
+            "main minus cvss_bands": {
+              "average_precision": {
+                "ci_high": 0.0481,
+                "ci_low": 0.006019,
+                "estimate": 0.02034
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.2284,
+                "ci_low": 0.09013,
+                "estimate": 0.155
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1499,
+                "ci_low": 0.04598,
+                "estimate": 0.09322
+              }
+            },
+            "main minus cvss_rule": {
+              "average_precision": {
+                "ci_high": 0.04667,
+                "ci_low": 0.004241,
+                "estimate": 0.0186
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.06935,
+                "ci_low": -0.1004,
+                "estimate": -0.02206
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1141,
+                "ci_low": 0.01091,
+                "estimate": 0.05937
+              }
+            },
+            "main minus epss": {
+              "average_precision": {
+                "ci_high": 0.04648,
+                "ci_low": 0.002899,
+                "estimate": 0.01779
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.1338,
+                "ci_low": -0.02921,
+                "estimate": 0.05147
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1177,
+                "ci_low": 0.0,
+                "estimate": 0.05882
+              }
+            }
+          },
+          "epss_coverage": 0.9981,
+          "mean_predicted": {
+            "cvss_bands": 0.009576,
+            "lightgbm": 0.006938,
+            "lightgbm_no_cvss": 0.006828,
+            "lightgbm_no_e": 0.007079,
+            "logistic": 0.004299,
+            "logistic_no_cvss": 0.004424,
+            "logistic_no_e": 0.00417,
+            "main": 0.004299
+          },
+          "models": {
+            "cvss_bands": {
+              "average_precision": {
+                "ci_high": 0.004659,
+                "ci_low": 0.003169,
+                "estimate": 0.003818
+              },
+              "brier": {
+                "ci_high": 0.00374,
+                "ci_low": 0.002744,
+                "estimate": 0.003217
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.06521,
+                "ci_low": 0.03867,
+                "estimate": 0.05085
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.01246,
+                "ci_low": 0.007392,
+                "estimate": 0.009721
+              }
+            },
+            "cvss_rule": {
+              "average_precision": {
+                "ci_high": 0.00777,
+                "ci_low": 0.003898,
+                "estimate": 0.005555
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.3004,
+                "ci_low": 0.156,
+                "estimate": 0.2279
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.0576,
+                "ci_low": 0.03009,
+                "estimate": 0.04357
+              }
+            },
+            "epss": {
+              "average_precision": {
+                "ci_high": 0.009785,
+                "ci_low": 0.004664,
+                "estimate": 0.006361
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.2182,
+                "ci_low": 0.0993,
+                "estimate": 0.1544
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.08265,
+                "ci_low": 0.0137,
+                "estimate": 0.04412
+              }
+            },
+            "lightgbm": {
+              "average_precision": {
+                "ci_high": 0.02084,
+                "ci_low": 0.006293,
+                "estimate": 0.01039
+              },
+              "brier": {
+                "ci_high": 0.004056,
+                "ci_low": 0.003046,
+                "estimate": 0.003501
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.2246,
+                "ci_low": 0.1032,
+                "estimate": 0.1618
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1121,
+                "ci_low": 0.02697,
+                "estimate": 0.06618
+              }
+            },
+            "lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.02182,
+                "ci_low": 0.005988,
+                "estimate": 0.01032
+              },
+              "brier": {
+                "ci_high": 0.004024,
+                "ci_low": 0.003027,
+                "estimate": 0.003471
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.2105,
+                "ci_low": 0.08942,
+                "estimate": 0.1471
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1406,
+                "ci_low": 0.04224,
+                "estimate": 0.08824
+              }
+            },
+            "lightgbm_no_e": {
+              "average_precision": {
+                "ci_high": 0.01737,
+                "ci_low": 0.005774,
+                "estimate": 0.009029
+              },
+              "brier": {
+                "ci_high": 0.004035,
+                "ci_low": 0.003038,
+                "estimate": 0.003489
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.2015,
+                "ci_low": 0.08332,
+                "estimate": 0.1397
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.09927,
+                "ci_low": 0.02256,
+                "estimate": 0.05882
+              }
+            },
+            "logistic": {
+              "average_precision": {
+                "ci_high": 0.05178,
+                "ci_low": 0.009612,
+                "estimate": 0.02416
+              },
+              "brier": {
+                "ci_high": 0.003898,
+                "ci_low": 0.002899,
+                "estimate": 0.003365
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.28,
+                "ci_low": 0.1451,
+                "estimate": 0.2059
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1603,
+                "ci_low": 0.0551,
+                "estimate": 0.1029
+              }
+            },
+            "logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.04681,
+                "ci_low": 0.008822,
+                "estimate": 0.02197
+              },
+              "brier": {
+                "ci_high": 0.003892,
+                "ci_low": 0.002889,
+                "estimate": 0.003355
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.2671,
+                "ci_low": 0.1282,
+                "estimate": 0.1985
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1316,
+                "ci_low": 0.03788,
+                "estimate": 0.08088
+              }
+            },
+            "logistic_no_e": {
+              "average_precision": {
+                "ci_high": 0.05037,
+                "ci_low": 0.009452,
+                "estimate": 0.02339
+              },
+              "brier": {
+                "ci_high": 0.003895,
+                "ci_low": 0.002896,
+                "estimate": 0.003362
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.2885,
+                "ci_low": 0.1479,
+                "estimate": 0.2132
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1324,
+                "ci_low": 0.0393,
+                "estimate": 0.08824
+              }
+            },
+            "main": {
+              "average_precision": {
+                "ci_high": 0.05178,
+                "ci_low": 0.009612,
+                "estimate": 0.02416
+              },
+              "brier": {
+                "ci_high": 0.003898,
+                "ci_low": 0.002899,
+                "estimate": 0.003365
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.28,
+                "ci_low": 0.1451,
+                "estimate": 0.2059
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1603,
+                "ci_low": 0.0551,
+                "estimate": 0.1029
+              }
+            }
+          },
+          "observed_rate": 0.003147,
+          "positives": 136,
+          "workloads": {
+            "rule_workload": 0.05231,
+            "top_1pct": 0.01
+          }
+        },
+        "all": {
+          "cves": 43515,
+          "differences": {
+            "cvss_bands minus lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": -0.2877,
+                "ci_low": -0.3886,
+                "estimate": -0.3348
+              },
+              "recall_rule_workload": {
+                "ci_high": -0.5667,
+                "ci_low": -0.6582,
+                "estimate": -0.6133
+              },
+              "recall_top_1pct": {
+                "ci_high": -0.4807,
+                "ci_low": -0.5639,
+                "estimate": -0.5199
+              }
+            },
+            "cvss_bands minus logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": -0.1005,
+                "ci_low": -0.1638,
+                "estimate": -0.1272
+              },
+              "recall_rule_workload": {
+                "ci_high": -0.3905,
+                "ci_low": -0.4776,
+                "estimate": -0.4328
+              },
+              "recall_top_1pct": {
+                "ci_high": -0.2051,
+                "ci_low": -0.2802,
+                "estimate": -0.2425
+              }
+            },
+            "lightgbm minus epss": {
+              "average_precision": {
+                "ci_high": 0.311,
+                "ci_low": 0.2231,
+                "estimate": 0.2646
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.278,
+                "ci_low": 0.1842,
+                "estimate": 0.2338
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.4501,
+                "ci_low": 0.3532,
+                "estimate": 0.4014
+              }
+            },
+            "lightgbm minus lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": -0.00437,
+                "ci_low": -0.03891,
+                "estimate": -0.02201
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.0187,
+                "ci_low": -0.01307,
+                "estimate": 0.002315
+              },
+              "recall_top_1pct": {
+                "ci_high": -0.002306,
+                "ci_low": -0.04557,
+                "estimate": -0.02315
+              }
+            },
+            "lightgbm minus lightgbm_no_e": {
+              "average_precision": {
+                "ci_high": 0.01298,
+                "ci_low": -0.01341,
+                "estimate": -2.274e-05
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.0202,
+                "ci_low": -0.005078,
+                "estimate": 0.006944
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.03721,
+                "ci_low": -0.006099,
+                "estimate": 0.01389
+              }
+            },
+            "lightgbm minus logistic": {
+              "average_precision": {
+                "ci_high": 0.2687,
+                "ci_low": 0.1884,
+                "estimate": 0.2261
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.3027,
+                "ci_low": 0.2021,
+                "estimate": 0.2546
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3535,
+                "ci_low": 0.2697,
+                "estimate": 0.3102
+              }
+            },
+            "logistic minus epss": {
+              "average_precision": {
+                "ci_high": 0.06749,
+                "ci_low": 0.01466,
+                "estimate": 0.03851
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.03142,
+                "ci_low": -0.07336,
+                "estimate": -0.02083
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1346,
+                "ci_low": 0.04166,
+                "estimate": 0.09126
+              }
+            },
+            "logistic minus logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": -0.03028,
+                "ci_low": -0.05256,
+                "estimate": -0.04047
+              },
+              "recall_rule_workload": {
+                "ci_high": -0.04326,
+                "ci_low": -0.1053,
+                "estimate": -0.07176
+              },
+              "recall_top_1pct": {
+                "ci_high": -0.0303,
+                "ci_low": -0.08174,
+                "estimate": -0.0559
+              }
+            },
+            "logistic minus logistic_no_e": {
+              "average_precision": {
+                "ci_high": 0.004822,
+                "ci_low": 0.000193,
+                "estimate": 0.00214
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.004728,
+                "ci_low": -0.02093,
+                "estimate": -0.009259
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.01909,
+                "ci_low": -0.006609,
+                "estimate": 0.006944
+              }
+            },
+            "main minus cvss_bands": {
+              "average_precision": {
+                "ci_high": 0.1153,
+                "ci_low": 0.06583,
+                "estimate": 0.08677
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.4059,
+                "ci_low": 0.3189,
+                "estimate": 0.361
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2213,
+                "ci_low": 0.1501,
+                "estimate": 0.1866
+              }
+            },
+            "main minus cvss_rule": {
+              "average_precision": {
+                "ci_high": 0.09781,
+                "ci_low": 0.0486,
+                "estimate": 0.06999
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.09558,
+                "ci_low": -0.01907,
+                "estimate": 0.03704
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1612,
+                "ci_low": 0.09057,
+                "estimate": 0.1275
+              }
+            },
+            "main minus epss": {
+              "average_precision": {
+                "ci_high": 0.06749,
+                "ci_low": 0.01466,
+                "estimate": 0.03851
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.03142,
+                "ci_low": -0.07336,
+                "estimate": -0.02083
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1346,
+                "ci_low": 0.04166,
+                "estimate": 0.09126
+              }
+            }
+          },
+          "epss_coverage": 0.9981,
+          "mean_predicted": {
+            "cvss_bands": 0.009584,
+            "lightgbm": 0.008185,
+            "lightgbm_no_cvss": 0.008128,
+            "lightgbm_no_e": 0.008304,
+            "logistic": 0.004639,
+            "logistic_no_cvss": 0.004897,
+            "logistic_no_e": 0.004495,
+            "main": 0.004639
+          },
+          "models": {
+            "cvss_bands": {
+              "average_precision": {
+                "ci_high": 0.0137,
+                "ci_low": 0.01113,
+                "estimate": 0.01238
+              },
+              "brier": {
+                "ci_high": 0.01069,
+                "ci_low": 0.008946,
+                "estimate": 0.009852
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.0367,
+                "ci_low": 0.02355,
+                "estimate": 0.03021
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.006701,
+                "ci_low": 0.004301,
+                "estimate": 0.005517
+              }
+            },
+            "cvss_rule": {
+              "average_precision": {
+                "ci_high": 0.03527,
+                "ci_low": 0.02387,
+                "estimate": 0.02915
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.3979,
+                "ci_low": 0.3088,
+                "estimate": 0.3542
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.0731,
+                "ci_low": 0.05653,
+                "estimate": 0.06467
+              }
+            },
+            "epss": {
+              "average_precision": {
+                "ci_high": 0.07523,
+                "ci_low": 0.04969,
+                "estimate": 0.06064
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.4572,
+                "ci_low": 0.3715,
+                "estimate": 0.412
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1357,
+                "ci_low": 0.06792,
+                "estimate": 0.1009
+              }
+            },
+            "lightgbm": {
+              "average_precision": {
+                "ci_high": 0.3782,
+                "ci_low": 0.2797,
+                "estimate": 0.3252
+              },
+              "brier": {
+                "ci_high": 0.008734,
+                "ci_low": 0.00731,
+                "estimate": 0.008065
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.6903,
+                "ci_low": 0.6013,
+                "estimate": 0.6458
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.5428,
+                "ci_low": 0.4645,
+                "estimate": 0.5023
+              }
+            },
+            "lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.4016,
+                "ci_low": 0.2992,
+                "estimate": 0.3472
+              },
+              "brier": {
+                "ci_high": 0.008657,
+                "ci_low": 0.00724,
+                "estimate": 0.007981
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.6857,
+                "ci_low": 0.6,
+                "estimate": 0.6435
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.5697,
+                "ci_low": 0.4867,
+                "estimate": 0.5255
+              }
+            },
+            "lightgbm_no_e": {
+              "average_precision": {
+                "ci_high": 0.3793,
+                "ci_low": 0.2802,
+                "estimate": 0.3252
+              },
+              "brier": {
+                "ci_high": 0.008758,
+                "ci_low": 0.007341,
+                "estimate": 0.008087
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.6841,
+                "ci_low": 0.5947,
+                "estimate": 0.6389
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.5298,
+                "ci_low": 0.4486,
+                "estimate": 0.4884
+              }
+            },
+            "logistic": {
+              "average_precision": {
+                "ci_high": 0.1289,
+                "ci_low": 0.07747,
+                "estimate": 0.09914
+              },
+              "brier": {
+                "ci_high": 0.0103,
+                "ci_low": 0.008608,
+                "estimate": 0.009498
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.4381,
+                "ci_low": 0.3473,
+                "estimate": 0.3912
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2266,
+                "ci_low": 0.1565,
+                "estimate": 0.1921
+              }
+            },
+            "logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.1771,
+                "ci_low": 0.1119,
+                "estimate": 0.1396
+              },
+              "brier": {
+                "ci_high": 0.01003,
+                "ci_low": 0.008381,
+                "estimate": 0.00926
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.5075,
+                "ci_low": 0.4214,
+                "estimate": 0.463
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2857,
+                "ci_low": 0.2104,
+                "estimate": 0.248
+              }
+            },
+            "logistic_no_e": {
+              "average_precision": {
+                "ci_high": 0.1262,
+                "ci_low": 0.0759,
+                "estimate": 0.097
+              },
+              "brier": {
+                "ci_high": 0.01032,
+                "ci_low": 0.008623,
+                "estimate": 0.00952
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.447,
+                "ci_low": 0.356,
+                "estimate": 0.4005
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2195,
+                "ci_low": 0.1517,
+                "estimate": 0.1852
+              }
+            },
+            "main": {
+              "average_precision": {
+                "ci_high": 0.1289,
+                "ci_low": 0.07747,
+                "estimate": 0.09914
+              },
+              "brier": {
+                "ci_high": 0.0103,
+                "ci_low": 0.008608,
+                "estimate": 0.009498
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.4381,
+                "ci_low": 0.3473,
+                "estimate": 0.3912
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2266,
+                "ci_low": 0.1565,
+                "estimate": 0.1921
+              }
+            }
+          },
+          "observed_rate": 0.009928,
+          "positives": 432,
+          "workloads": {
+            "rule_workload": 0.05476,
+            "top_1pct": 0.01
+          }
+        },
+        "scored": {
+          "cves": 30734,
+          "differences": {
+            "cvss_bands minus lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": -0.4316,
+                "ci_low": -0.5496,
+                "estimate": -0.4895
+              },
+              "recall_rule_workload": {
+                "ci_high": -0.2236,
+                "ci_low": -0.3418,
+                "estimate": -0.2818
+              },
+              "recall_top_1pct": {
+                "ci_high": -0.5151,
+                "ci_low": -0.6025,
+                "estimate": -0.5625
+              }
+            },
+            "cvss_bands minus logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": -0.1609,
+                "ci_low": -0.257,
+                "estimate": -0.2049
+              },
+              "recall_rule_workload": {
+                "ci_high": -0.0891,
+                "ci_low": -0.2168,
+                "estimate": -0.1492
+              },
+              "recall_top_1pct": {
+                "ci_high": -0.2144,
+                "ci_low": -0.3019,
+                "estimate": -0.2604
+              }
+            },
+            "lightgbm minus epss": {
+              "average_precision": {
+                "ci_high": 0.5058,
+                "ci_low": 0.3957,
+                "estimate": 0.4553
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.2753,
+                "ci_low": 0.1724,
+                "estimate": 0.221
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.548,
+                "ci_low": 0.4444,
+                "estimate": 0.4982
+              }
+            },
+            "lightgbm minus lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.01798,
+                "ci_low": -0.0235,
+                "estimate": -0.001733
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.01149,
+                "ci_low": -0.01725,
+                "estimate": -0.002762
+              },
+              "recall_top_1pct": {
+                "ci_high": -0.02128,
+                "ci_low": -0.06669,
+                "estimate": -0.0442
+              }
+            },
+            "lightgbm minus lightgbm_no_e": {
+              "average_precision": {
+                "ci_high": 0.02317,
+                "ci_low": -0.01645,
+                "estimate": 0.004679
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.01804,
+                "ci_low": -0.01078,
+                "estimate": 0.002762
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.02157,
+                "ci_low": -0.02803,
+                "estimate": 0.002762
+              }
+            },
+            "lightgbm minus logistic": {
+              "average_precision": {
+                "ci_high": 0.4241,
+                "ci_low": 0.3112,
+                "estimate": 0.3722
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.2466,
+                "ci_low": 0.1381,
+                "estimate": 0.1934
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3838,
+                "ci_low": 0.287,
+                "estimate": 0.338
+              }
+            },
+            "logistic minus epss": {
+              "average_precision": {
+                "ci_high": 0.1225,
+                "ci_low": 0.05039,
+                "estimate": 0.08315
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.08406,
+                "ci_low": -0.02976,
+                "estimate": 0.02762
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2017,
+                "ci_low": 0.1148,
+                "estimate": 0.1602
+              }
+            },
+            "logistic minus logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": -0.06794,
+                "ci_low": -0.1125,
+                "estimate": -0.08933
+              },
+              "recall_rule_workload": {
+                "ci_high": -0.032,
+                "ci_low": -0.09734,
+                "estimate": -0.06354
+              },
+              "recall_top_1pct": {
+                "ci_high": -0.04746,
+                "ci_low": -0.1105,
+                "estimate": -0.08011
+              }
+            },
+            "logistic minus logistic_no_e": {
+              "average_precision": {
+                "ci_high": 0.00216,
+                "ci_low": -0.007403,
+                "estimate": -0.002327
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.008005,
+                "ci_low": -0.03572,
+                "estimate": -0.01657
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.005666,
+                "ci_low": -0.0228,
+                "estimate": -0.01381
+              }
+            },
+            "main minus cvss_bands": {
+              "average_precision": {
+                "ci_high": 0.1548,
+                "ci_low": 0.08197,
+                "estimate": 0.1156
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.1479,
+                "ci_low": 0.028,
+                "estimate": 0.08564
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2164,
+                "ci_low": 0.1394,
+                "estimate": 0.1803
+              }
+            },
+            "main minus cvss_rule": {
+              "average_precision": {
+                "ci_high": 0.1592,
+                "ci_low": 0.08609,
+                "estimate": 0.1199
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.1479,
+                "ci_low": 0.02796,
+                "estimate": 0.08564
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2164,
+                "ci_low": 0.1394,
+                "estimate": 0.1803
+              }
+            },
+            "main minus epss": {
+              "average_precision": {
+                "ci_high": 0.1225,
+                "ci_low": 0.05039,
+                "estimate": 0.08315
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.08406,
+                "ci_low": -0.02976,
+                "estimate": 0.02762
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2017,
+                "ci_low": 0.1148,
+                "estimate": 0.1602
+              }
+            }
+          },
+          "epss_coverage": 0.9983,
+          "mean_predicted": {
+            "cvss_bands": 0.005295,
+            "lightgbm": 0.007851,
+            "lightgbm_no_cvss": 0.00778,
+            "lightgbm_no_e": 0.00793,
+            "logistic": 0.003393,
+            "logistic_no_cvss": 0.003734,
+            "logistic_no_e": 0.003213,
+            "main": 0.003393
+          },
+          "models": {
+            "cvss_bands": {
+              "average_precision": {
+                "ci_high": 0.0456,
+                "ci_low": 0.03217,
+                "estimate": 0.03824
+              },
+              "brier": {
+                "ci_high": 0.01282,
+                "ci_low": 0.01038,
+                "estimate": 0.0116
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.4703,
+                "ci_low": 0.3696,
+                "estimate": 0.4227
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.06126,
+                "ci_low": 0.04804,
+                "estimate": 0.05451
+              }
+            },
+            "cvss_rule": {
+              "average_precision": {
+                "ci_high": 0.04116,
+                "ci_low": 0.02763,
+                "estimate": 0.03394
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.4706,
+                "ci_low": 0.3699,
+                "estimate": 0.4227
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.06126,
+                "ci_low": 0.04804,
+                "estimate": 0.05451
+              }
+            },
+            "epss": {
+              "average_precision": {
+                "ci_high": 0.08834,
+                "ci_low": 0.05761,
+                "estimate": 0.07066
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.5321,
+                "ci_low": 0.4257,
+                "estimate": 0.4807
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1074,
+                "ci_low": 0.05076,
+                "estimate": 0.07459
+              }
+            },
+            "lightgbm": {
+              "average_precision": {
+                "ci_high": 0.5839,
+                "ci_low": 0.4643,
+                "estimate": 0.526
+              },
+              "brier": {
+                "ci_high": 0.009948,
+                "ci_low": 0.00804,
+                "estimate": 0.008993
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.7462,
+                "ci_low": 0.6531,
+                "estimate": 0.7017
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.6163,
+                "ci_low": 0.527,
+                "estimate": 0.5728
+              }
+            },
+            "lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.5893,
+                "ci_low": 0.4667,
+                "estimate": 0.5277
+              },
+              "brier": {
+                "ci_high": 0.009916,
+                "ci_low": 0.007985,
+                "estimate": 0.008934
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.7487,
+                "ci_low": 0.6558,
+                "estimate": 0.7044
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.6585,
+                "ci_low": 0.5682,
+                "estimate": 0.617
+              }
+            },
+            "lightgbm_no_e": {
+              "average_precision": {
+                "ci_high": 0.5803,
+                "ci_low": 0.4611,
+                "estimate": 0.5213
+              },
+              "brier": {
+                "ci_high": 0.01005,
+                "ci_low": 0.008108,
+                "estimate": 0.009065
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.7413,
+                "ci_low": 0.648,
+                "estimate": 0.6989
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.6203,
+                "ci_low": 0.5256,
+                "estimate": 0.57
+              }
+            },
+            "logistic": {
+              "average_precision": {
+                "ci_high": 0.1946,
+                "ci_low": 0.1191,
+                "estimate": 0.1538
+              },
+              "brier": {
+                "ci_high": 0.01241,
+                "ci_low": 0.009975,
+                "estimate": 0.01117
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.5585,
+                "ci_low": 0.4543,
+                "estimate": 0.5083
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2716,
+                "ci_low": 0.1929,
+                "estimate": 0.2348
+              }
+            },
+            "logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.2991,
+                "ci_low": 0.1974,
+                "estimate": 0.2431
+              },
+              "brier": {
+                "ci_high": 0.01202,
+                "ci_low": 0.009669,
+                "estimate": 0.01081
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.6204,
+                "ci_low": 0.5209,
+                "estimate": 0.5718
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3567,
+                "ci_low": 0.2674,
+                "estimate": 0.3149
+              }
+            },
+            "logistic_no_e": {
+              "average_precision": {
+                "ci_high": 0.1969,
+                "ci_low": 0.1215,
+                "estimate": 0.1561
+              },
+              "brier": {
+                "ci_high": 0.01243,
+                "ci_low": 0.01,
+                "estimate": 0.01119
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.5729,
+                "ci_low": 0.4702,
+                "estimate": 0.5249
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.284,
+                "ci_low": 0.1984,
+                "estimate": 0.2486
+              }
+            },
+            "main": {
+              "average_precision": {
+                "ci_high": 0.1946,
+                "ci_low": 0.1191,
+                "estimate": 0.1538
+              },
+              "brier": {
+                "ci_high": 0.01241,
+                "ci_low": 0.009975,
+                "estimate": 0.01117
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.5585,
+                "ci_low": 0.4543,
+                "estimate": 0.5083
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2716,
+                "ci_low": 0.1929,
+                "estimate": 0.2348
+              }
+            }
+          },
+          "observed_rate": 0.01178,
+          "positives": 362,
+          "workloads": {
+            "rule_workload": 0.07754,
+            "top_1pct": 0.01
+          }
+        },
+        "scored_after_7d": {
+          "cves": 30469,
+          "differences": {
+            "cvss_bands minus lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.004906,
+                "ci_low": -0.003307,
+                "estimate": 0.002109
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.321,
+                "ci_low": 0.1073,
+                "estimate": 0.2165
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.04353,
+                "ci_low": -0.02517,
+                "estimate": 0.01214
+              }
+            },
+            "cvss_bands minus logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.001654,
+                "ci_low": -0.0236,
+                "estimate": -0.003947
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.1879,
+                "ci_low": -0.04868,
+                "estimate": 0.07216
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.03429,
+                "ci_low": -0.04681,
+                "estimate": 0.00183
+              }
+            },
+            "lightgbm minus epss": {
+              "average_precision": {
+                "ci_high": 0.003845,
+                "ci_low": -0.006475,
+                "estimate": -0.001361
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.0,
+                "ci_low": -0.1685,
+                "estimate": -0.08247
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.01282,
+                "ci_low": -0.08491,
+                "estimate": -0.03093
+              }
+            },
+            "lightgbm minus lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.001076,
+                "ci_low": -0.001396,
+                "estimate": 0.0001703
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.05376,
+                "ci_low": -0.05436,
+                "estimate": 0.0
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.0,
+                "ci_low": -0.0341,
+                "estimate": -0.01031
+              }
+            },
+            "lightgbm minus lightgbm_no_e": {
+              "average_precision": {
+                "ci_high": 0.001667,
+                "ci_low": -0.0001067,
+                "estimate": 0.0002992
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.04274,
+                "ci_low": 0.0,
+                "estimate": 0.01031
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.0,
+                "ci_low": 0.0,
+                "estimate": 0.0
+              }
+            },
+            "lightgbm minus logistic": {
+              "average_precision": {
+                "ci_high": -0.001894,
+                "ci_low": -0.02714,
+                "estimate": -0.008131
+              },
+              "recall_rule_workload": {
+                "ci_high": -0.05155,
+                "ci_low": -0.2393,
+                "estimate": -0.1443
+              },
+              "recall_top_1pct": {
+                "ci_high": -0.01817,
+                "ci_low": -0.115,
+                "estimate": -0.06186
+              }
+            },
+            "logistic minus epss": {
+              "average_precision": {
+                "ci_high": 0.02904,
+                "ci_low": -0.001301,
+                "estimate": 0.00677
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.1563,
+                "ci_low": -0.02784,
+                "estimate": 0.06186
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.09804,
+                "ci_low": -0.04301,
+                "estimate": 0.03093
+              }
+            },
+            "logistic minus logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.008617,
+                "ci_low": -0.0009484,
+                "estimate": 0.002245
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.08336,
+                "ci_low": -0.09186,
+                "estimate": 0.0
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.07778,
+                "ci_low": 0.0,
+                "estimate": 0.04124
+              }
+            },
+            "logistic minus logistic_no_e": {
+              "average_precision": {
+                "ci_high": 0.003041,
+                "ci_low": -0.0007036,
+                "estimate": 0.0006438
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.05683,
+                "ci_low": -0.04444,
+                "estimate": 0.0
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.0,
+                "ci_low": 0.0,
+                "estimate": 0.0
+              }
+            },
+            "main minus cvss_bands": {
+              "average_precision": {
+                "ci_high": 0.02909,
+                "ci_low": -0.0006905,
+                "estimate": 0.006192
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.03101,
+                "ci_low": -0.1731,
+                "estimate": -0.07216
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.09666,
+                "ci_low": -0.01476,
+                "estimate": 0.03941
+              }
+            },
+            "main minus cvss_rule": {
+              "average_precision": {
+                "ci_high": 0.03011,
+                "ci_low": 0.0005031,
+                "estimate": 0.007287
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.03101,
+                "ci_low": -0.1731,
+                "estimate": -0.07216
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.09666,
+                "ci_low": -0.01476,
+                "estimate": 0.03941
+              }
+            },
+            "main minus epss": {
+              "average_precision": {
+                "ci_high": 0.02904,
+                "ci_low": -0.001301,
+                "estimate": 0.00677
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.1563,
+                "ci_low": -0.02784,
+                "estimate": 0.06186
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.09804,
+                "ci_low": -0.04301,
+                "estimate": 0.03093
+              }
+            }
+          },
+          "epss_coverage": 0.9983,
+          "mean_predicted": {
+            "cvss_bands": 0.005257,
+            "lightgbm": 0.006178,
+            "lightgbm_no_cvss": 0.006029,
+            "lightgbm_no_e": 0.006296,
+            "logistic": 0.003006,
+            "logistic_no_cvss": 0.003158,
+            "logistic_no_e": 0.002845,
+            "main": 0.003006
+          },
+          "models": {
+            "cvss_bands": {
+              "average_precision": {
+                "ci_high": 0.01087,
+                "ci_low": 0.005243,
+                "estimate": 0.007643
+              },
+              "brier": {
+                "ci_high": 0.003849,
+                "ci_low": 0.002557,
+                "estimate": 0.003168
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.4115,
+                "ci_low": 0.2267,
+                "estimate": 0.3196
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.05592,
+                "ci_low": 0.03068,
+                "estimate": 0.04307
+              }
+            },
+            "cvss_rule": {
+              "average_precision": {
+                "ci_high": 0.009501,
+                "ci_low": 0.004302,
+                "estimate": 0.006548
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.4114,
+                "ci_low": 0.2262,
+                "estimate": 0.3196
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.05592,
+                "ci_low": 0.03068,
+                "estimate": 0.04307
+              }
+            },
+            "epss": {
+              "average_precision": {
+                "ci_high": 0.01296,
+                "ci_low": 0.004498,
+                "estimate": 0.007065
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.2622,
+                "ci_low": 0.1111,
+                "estimate": 0.1856
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.101,
+                "ci_low": 0.01111,
+                "estimate": 0.05155
+              }
+            },
+            "lightgbm": {
+              "average_precision": {
+                "ci_high": 0.01095,
+                "ci_low": 0.00411,
+                "estimate": 0.005704
+              },
+              "brier": {
+                "ci_high": 0.004039,
+                "ci_low": 0.002762,
+                "estimate": 0.003362
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.165,
+                "ci_low": 0.04545,
+                "estimate": 0.1031
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.05197,
+                "ci_low": 0.0,
+                "estimate": 0.02062
+              }
+            },
+            "lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.0112,
+                "ci_low": 0.003815,
+                "estimate": 0.005534
+              },
+              "brier": {
+                "ci_high": 0.00406,
+                "ci_low": 0.002783,
+                "estimate": 0.003383
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.1648,
+                "ci_low": 0.04585,
+                "estimate": 0.1031
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.06819,
+                "ci_low": 0.0,
+                "estimate": 0.03093
+              }
+            },
+            "lightgbm_no_e": {
+              "average_precision": {
+                "ci_high": 0.009574,
+                "ci_low": 0.003932,
+                "estimate": 0.005405
+              },
+              "brier": {
+                "ci_high": 0.004048,
+                "ci_low": 0.002774,
+                "estimate": 0.003372
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.1522,
+                "ci_low": 0.03879,
+                "estimate": 0.09278
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.05197,
+                "ci_low": 0.0,
+                "estimate": 0.02062
+              }
+            },
+            "logistic": {
+              "average_precision": {
+                "ci_high": 0.03755,
+                "ci_low": 0.00663,
+                "estimate": 0.01383
+              },
+              "brier": {
+                "ci_high": 0.003997,
+                "ci_low": 0.002715,
+                "estimate": 0.003311
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.3376,
+                "ci_low": 0.1683,
+                "estimate": 0.2474
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.14,
+                "ci_low": 0.0306,
+                "estimate": 0.08247
+              }
+            },
+            "logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.03156,
+                "ci_low": 0.005929,
+                "estimate": 0.01159
+              },
+              "brier": {
+                "ci_high": 0.003975,
+                "ci_low": 0.00268,
+                "estimate": 0.00328
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.3452,
+                "ci_low": 0.1684,
+                "estimate": 0.2474
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.09002,
+                "ci_low": 0.0101,
+                "estimate": 0.04124
+              }
+            },
+            "logistic_no_e": {
+              "average_precision": {
+                "ci_high": 0.03556,
+                "ci_low": 0.00644,
+                "estimate": 0.01319
+              },
+              "brier": {
+                "ci_high": 0.003993,
+                "ci_low": 0.002705,
+                "estimate": 0.003303
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.3302,
+                "ci_low": 0.1624,
+                "estimate": 0.2474
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.14,
+                "ci_low": 0.0306,
+                "estimate": 0.08247
+              }
+            },
+            "main": {
+              "average_precision": {
+                "ci_high": 0.03755,
+                "ci_low": 0.00663,
+                "estimate": 0.01383
+              },
+              "brier": {
+                "ci_high": 0.003997,
+                "ci_low": 0.002715,
+                "estimate": 0.003311
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.3376,
+                "ci_low": 0.1683,
+                "estimate": 0.2474
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.14,
+                "ci_low": 0.0306,
+                "estimate": 0.08247
+              }
+            }
+          },
+          "observed_rate": 0.003184,
+          "positives": 97,
+          "workloads": {
+            "rule_workload": 0.07421,
+            "top_1pct": 0.01
+          }
+        },
+        "unscored": {
+          "cves": 12781,
+          "differences": {
+            "cvss_bands minus lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": -0.02947,
+                "ci_low": -0.129,
+                "estimate": -0.05683
+              },
+              "recall_top_1pct": {
+                "ci_high": -0.0981,
+                "ci_low": -0.2738,
+                "estimate": -0.1757
+              }
+            },
+            "cvss_bands minus logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": -0.03451,
+                "ci_low": -0.1568,
+                "estimate": -0.07597
+              },
+              "recall_top_1pct": {
+                "ci_high": -0.08859,
+                "ci_low": -0.2669,
+                "estimate": -0.1757
+              }
+            },
+            "lightgbm minus epss": {
+              "average_precision": {
+                "ci_high": 0.07329,
+                "ci_low": -0.03761,
+                "estimate": 0.0156
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2286,
+                "ci_low": -0.01191,
+                "estimate": 0.1
+              }
+            },
+            "lightgbm minus lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.003272,
+                "ci_low": -0.03652,
+                "estimate": -0.009181
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.0328,
+                "ci_low": -0.01409,
+                "estimate": 0.0
+              }
+            },
+            "lightgbm minus lightgbm_no_e": {
+              "average_precision": {
+                "ci_high": 0.007319,
+                "ci_low": -0.0369,
+                "estimate": -0.005706
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.05334,
+                "ci_low": -0.03801,
+                "estimate": 0.0
+              }
+            },
+            "lightgbm minus logistic": {
+              "average_precision": {
+                "ci_high": -0.0001807,
+                "ci_low": -0.0789,
+                "estimate": -0.0303
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.06523,
+                "ci_low": -0.01267,
+                "estimate": 0.01429
+              }
+            },
+            "logistic minus epss": {
+              "average_precision": {
+                "ci_high": 0.1313,
+                "ci_low": -0.01628,
+                "estimate": 0.0459
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2069,
+                "ci_low": -0.0278,
+                "estimate": 0.08571
+              }
+            },
+            "logistic minus logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.008366,
+                "ci_low": -0.001313,
+                "estimate": 0.001978
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.003141,
+                "ci_low": -0.04289,
+                "estimate": -0.01429
+              }
+            },
+            "logistic minus logistic_no_e": {
+              "average_precision": {
+                "ci_high": 0.005653,
+                "ci_low": -0.001141,
+                "estimate": 0.001445
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.0,
+                "ci_low": -0.04479,
+                "estimate": -0.01429
+              }
+            },
+            "main minus cvss_bands": {
+              "average_precision": {
+                "ci_high": 0.1642,
+                "ci_low": 0.03438,
+                "estimate": 0.07795
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2603,
+                "ci_low": 0.08374,
+                "estimate": 0.1614
+              }
+            },
+            "main minus epss": {
+              "average_precision": {
+                "ci_high": 0.1313,
+                "ci_low": -0.01628,
+                "estimate": 0.0459
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2069,
+                "ci_low": -0.0278,
+                "estimate": 0.08571
+              }
+            }
+          },
+          "epss_coverage": 0.9977,
+          "mean_predicted": {
+            "cvss_bands": 0.0199,
+            "lightgbm": 0.008988,
+            "lightgbm_no_cvss": 0.008963,
+            "lightgbm_no_e": 0.009203,
+            "logistic": 0.007633,
+            "logistic_no_cvss": 0.007695,
+            "logistic_no_e": 0.007579,
+            "main": 0.007633
+          },
+          "models": {
+            "cvss_bands": {
+              "average_precision": {
+                "ci_high": 0.006729,
+                "ci_low": 0.004225,
+                "estimate": 0.005477
+              },
+              "brier": {
+                "ci_high": 0.006857,
+                "ci_low": 0.004453,
+                "estimate": 0.005655
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.01,
+                "ci_low": 0.01,
+                "estimate": 0.01
+              }
+            },
+            "cvss_rule": {
+              "average_precision": {
+                "ci_high": 0.006729,
+                "ci_low": 0.004225,
+                "estimate": 0.005477
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.01,
+                "ci_low": 0.01,
+                "estimate": 0.01
+              }
+            },
+            "epss": {
+              "average_precision": {
+                "ci_high": 0.08528,
+                "ci_low": 0.0115,
+                "estimate": 0.03753
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1642,
+                "ci_low": 0.02667,
+                "estimate": 0.08571
+              }
+            },
+            "lightgbm": {
+              "average_precision": {
+                "ci_high": 0.1046,
+                "ci_low": 0.0314,
+                "estimate": 0.05313
+              },
+              "brier": {
+                "ci_high": 0.006993,
+                "ci_low": 0.004727,
+                "estimate": 0.005833
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2838,
+                "ci_low": 0.1111,
+                "estimate": 0.1857
+              }
+            },
+            "lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.1347,
+                "ci_low": 0.03408,
+                "estimate": 0.06231
+              },
+              "brier": {
+                "ci_high": 0.006825,
+                "ci_low": 0.004591,
+                "estimate": 0.005689
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2838,
+                "ci_low": 0.1081,
+                "estimate": 0.1857
+              }
+            },
+            "lightgbm_no_e": {
+              "average_precision": {
+                "ci_high": 0.1273,
+                "ci_low": 0.03298,
+                "estimate": 0.05883
+              },
+              "brier": {
+                "ci_high": 0.006879,
+                "ci_low": 0.004654,
+                "estimate": 0.005735
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2794,
+                "ci_low": 0.1029,
+                "estimate": 0.1857
+              }
+            },
+            "logistic": {
+              "average_precision": {
+                "ci_high": 0.1697,
+                "ci_low": 0.04031,
+                "estimate": 0.08342
+              },
+              "brier": {
+                "ci_high": 0.006617,
+                "ci_low": 0.004353,
+                "estimate": 0.005481
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2703,
+                "ci_low": 0.09374,
+                "estimate": 0.1714
+              }
+            },
+            "logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.1618,
+                "ci_low": 0.03937,
+                "estimate": 0.08145
+              },
+              "brier": {
+                "ci_high": 0.006661,
+                "ci_low": 0.004397,
+                "estimate": 0.005523
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2769,
+                "ci_low": 0.09859,
+                "estimate": 0.1857
+              }
+            },
+            "logistic_no_e": {
+              "average_precision": {
+                "ci_high": 0.1663,
+                "ci_low": 0.03988,
+                "estimate": 0.08198
+              },
+              "brier": {
+                "ci_high": 0.006632,
+                "ci_low": 0.004374,
+                "estimate": 0.005495
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2769,
+                "ci_low": 0.1034,
+                "estimate": 0.1857
+              }
+            },
+            "main": {
+              "average_precision": {
+                "ci_high": 0.1697,
+                "ci_low": 0.04031,
+                "estimate": 0.08342
+              },
+              "brier": {
+                "ci_high": 0.006617,
+                "ci_low": 0.004353,
+                "estimate": 0.005481
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2703,
+                "ci_low": 0.09374,
+                "estimate": 0.1714
+              }
+            }
+          },
+          "observed_rate": 0.005477,
+          "positives": 70,
+          "workloads": {
+            "top_1pct": 0.01
+          }
+        }
+      },
+      "tuning": {
+        "chosen": {
+          "lightgbm": {
+            "min_child_samples": 100,
+            "n_estimators": 200,
+            "num_leaves": 31,
+            "validate_ap": 0.01143
+          },
+          "logistic": {
+            "C": 3.0,
+            "validate_ap": 0.01232
+          }
+        },
+        "main": "logistic",
+        "search": {
+          "lightgbm": [
+            {
+              "min_child_samples": 20,
+              "n_estimators": 200,
+              "num_leaves": 7,
+              "validate_ap": 0.009932
+            },
+            {
+              "min_child_samples": 20,
+              "n_estimators": 600,
+              "num_leaves": 7,
+              "validate_ap": 0.011
+            },
+            {
+              "min_child_samples": 100,
+              "n_estimators": 200,
+              "num_leaves": 7,
+              "validate_ap": 0.01088
+            },
+            {
+              "min_child_samples": 100,
+              "n_estimators": 600,
+              "num_leaves": 7,
+              "validate_ap": 0.01083
+            },
+            {
+              "min_child_samples": 20,
+              "n_estimators": 200,
+              "num_leaves": 31,
+              "validate_ap": 0.01087
+            },
+            {
+              "min_child_samples": 20,
+              "n_estimators": 600,
+              "num_leaves": 31,
+              "validate_ap": 0.01051
+            },
+            {
+              "min_child_samples": 100,
+              "n_estimators": 200,
+              "num_leaves": 31,
+              "validate_ap": 0.01143
+            },
+            {
+              "min_child_samples": 100,
+              "n_estimators": 600,
+              "num_leaves": 31,
+              "validate_ap": 0.01108
+            }
+          ],
+          "logistic": [
+            {
+              "C": 0.01,
+              "validate_ap": 0.008412
+            },
+            {
+              "C": 0.03,
+              "validate_ap": 0.009395
+            },
+            {
+              "C": 0.1,
+              "validate_ap": 0.01061
+            },
+            {
+              "C": 0.3,
+              "validate_ap": 0.01109
+            },
+            {
+              "C": 1.0,
+              "validate_ap": 0.01196
+            },
+            {
+              "C": 3.0,
+              "validate_ap": 0.01232
+            },
+            {
+              "C": 10.0,
+              "validate_ap": 0.01097
+            }
+          ]
+        }
+      },
+      "validate": {
+        "after_7d": {
+          "cvss_bands": {
+            "average_precision": 0.00532,
+            "recall_top_1pct": 0.01024
+          },
+          "cvss_rule": {
+            "average_precision": 0.008885,
+            "recall_top_1pct": 0.05035
+          },
+          "epss": {
+            "average_precision": 0.00454,
+            "recall_top_1pct": 0.01751
+          },
+          "lightgbm": {
+            "average_precision": 0.01133,
+            "recall_top_1pct": 0.06098
+          },
+          "lightgbm_no_cvss": {
+            "average_precision": 0.008643,
+            "recall_top_1pct": 0.02439
+          },
+          "lightgbm_no_e": {
+            "average_precision": 0.009627,
+            "recall_top_1pct": 0.04878
+          },
+          "logistic": {
+            "average_precision": 0.01231,
+            "recall_top_1pct": 0.07317
+          },
+          "logistic_no_cvss": {
+            "average_precision": 0.01041,
+            "recall_top_1pct": 0.06098
+          },
+          "logistic_no_e": {
+            "average_precision": 0.01156,
+            "recall_top_1pct": 0.07317
+          }
+        },
+        "all": {
+          "cvss_bands": {
+            "average_precision": 0.005425,
+            "recall_top_1pct": 0.01049
+          },
+          "cvss_rule": {
+            "average_precision": 0.008865,
+            "recall_top_1pct": 0.04975
+          },
+          "epss": {
+            "average_precision": 0.00457,
+            "recall_top_1pct": 0.0173
+          },
+          "lightgbm": {
+            "average_precision": 0.01143,
+            "recall_top_1pct": 0.06024
+          },
+          "lightgbm_no_cvss": {
+            "average_precision": 0.008734,
+            "recall_top_1pct": 0.0241
+          },
+          "lightgbm_no_e": {
+            "average_precision": 0.009721,
+            "recall_top_1pct": 0.04819
+          },
+          "logistic": {
+            "average_precision": 0.01232,
+            "recall_top_1pct": 0.07229
+          },
+          "logistic_no_cvss": {
+            "average_precision": 0.01044,
+            "recall_top_1pct": 0.06024
+          },
+          "logistic_no_e": {
+            "average_precision": 0.01158,
+            "recall_top_1pct": 0.07229
+          }
+        }
+      }
+    },
+    "kev": {
+      "calibration_test": {
+        "n": [
+          4352,
+          4352,
+          4352,
+          4352,
+          4352,
+          4351,
+          4351,
+          4351,
+          4351,
+          4351
+        ],
+        "observed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0006893,
+          0.001149,
+          0.001379,
+          0.001149,
+          0.007125,
+          0.02758
+        ],
+        "predicted": [
+          3.678e-05,
+          6.584e-05,
+          0.000104,
+          0.00015,
+          0.0002084,
+          0.0002925,
+          0.0004253,
+          0.000661,
+          0.001292,
+          0.01399
+        ]
+      },
+      "counts": {
+        "test": {
+          "cves": 43515,
+          "positives": 170
+        },
+        "train": {
+          "cves": 77167,
+          "positives": 335
+        },
+        "validate": {
+          "cves": 19675,
+          "positives": 86
+        }
+      },
+      "epss_models_test": {
+        "v2023.03.01": 9752,
+        "v2025.03.14": 33681
+      },
+      "explain": {
+        "lightgbm_importance": [
+          [
+            "numbers__cvss_score",
+            0.0378
+          ],
+          [
+            "words__exploited",
+            0.0293
+          ],
+          [
+            "categories__exploit_maturity_F",
+            0.02447
+          ],
+          [
+            "numbers__description_words",
+            0.02431
+          ],
+          [
+            "categories__cna_microsoft",
+            0.01973
+          ],
+          [
+            "words__remote",
+            0.01704
+          ],
+          [
+            "words__report",
+            0.01461
+          ],
+          [
+            "numbers__has_github_ref",
+            0.01311
+          ],
+          [
+            "words__attacker",
+            0.01278
+          ],
+          [
+            "words__and ipados",
+            0.01216
+          ],
+          [
+            "words__have been",
+            0.01214
+          ],
+          [
+            "words__and",
+            0.009989
+          ],
+          [
+            "words__this",
+            0.009784
+          ],
+          [
+            "words__via",
+            0.009064
+          ],
+          [
+            "words__an",
+            0.009016
+          ]
+        ],
+        "logistic_weights": {
+          "highest": [
+            [
+              "words__is aware",
+              3.611
+            ],
+            [
+              "words__aware of",
+              3.498
+            ],
+            [
+              "words__apple is",
+              3.459
+            ],
+            [
+              "words__of report",
+              3.447
+            ],
+            [
+              "words__exploited",
+              3.442
+            ],
+            [
+              "words__aware",
+              3.396
+            ],
+            [
+              "categories__cna_citrix",
+              3.363
+            ],
+            [
+              "words__service elevation",
+              3.332
+            ],
+            [
+              "words__report that",
+              3.301
+            ],
+            [
+              "words__zimbra",
+              3.283
+            ],
+            [
+              "categories__cna_microsoft",
+              3.092
+            ],
+            [
+              "words__apple",
+              3.091
+            ],
+            [
+              "categories__cna_google",
+              3.052
+            ],
+            [
+              "words__the wild",
+              2.958
+            ],
+            [
+              "words__wild",
+              2.914
+            ]
+          ],
+          "lowest": [
+            [
+              "numbers__has_cvss",
+              -3.5
+            ],
+            [
+              "categories__cna_wordfence",
+              -3.016
+            ],
+            [
+              "categories__cna_icscert",
+              -2.689
+            ],
+            [
+              "words__azure",
+              -2.512
+            ],
+            [
+              "categories__exploit_maturity_U",
+              -2.457
+            ],
+            [
+              "words__execution vulnerability",
+              -2.19
+            ],
+            [
+              "categories__cna_linux",
+              -2.149
+            ],
+            [
+              "categories__cna_talos",
+              -1.905
+            ],
+            [
+              "categories__cna_siemens",
+              -1.767
+            ],
+            [
+              "categories__cna_hpe",
+              -1.565
+            ],
+            [
+              "categories__cna_wpscan",
+              -1.487
+            ],
+            [
+              "words__user",
+              -1.472
+            ],
+            [
+              "categories__cna_snyk",
+              -1.401
+            ],
+            [
+              "categories__cna_incibe",
+              -1.395
+            ],
+            [
+              "categories__cna_certvde",
+              -1.384
+            ]
+          ]
+        }
+      },
+      "name": "Exploited in the wild (CISA KEV within 365 days)",
+      "no_score_check_validate": {
+        "never_scoring_cna": {
+          "cves": 6249,
+          "per_1000": 3.361,
+          "positives": 21
+        },
+        "usually_scoring_cna_no_score": {
+          "cves": 372,
+          "per_1000": 10.75,
+          "positives": 4
+        },
+        "usually_scoring_cna_scored": {
+          "cves": 13054,
+          "per_1000": 4.673,
+          "positives": 61
+        }
+      },
+      "test": {
+        "after_7d": {
+          "cves": 43430,
+          "differences": {
+            "cvss_bands minus lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.002204,
+                "ci_low": -0.009567,
+                "estimate": -0.002143
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.2523,
+                "ci_low": -0.02296,
+                "estimate": 0.1176
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.05479,
+                "ci_low": -0.07048,
+                "estimate": -0.007481
+              }
+            },
+            "cvss_bands minus logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": -0.001345,
+                "ci_low": -0.01519,
+                "estimate": -0.00618
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.05467,
+                "ci_low": -0.1808,
+                "estimate": -0.05882
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.06217,
+                "ci_low": -0.05235,
+                "estimate": 0.004284
+              }
+            },
+            "lightgbm minus epss": {
+              "average_precision": {
+                "ci_high": 0.03387,
+                "ci_low": 0.006762,
+                "estimate": 0.01531
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.2892,
+                "ci_low": 0.02628,
+                "estimate": 0.1647
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2169,
+                "ci_low": 0.04814,
+                "estimate": 0.1294
+              }
+            },
+            "lightgbm minus lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.02506,
+                "ci_low": 0.002338,
+                "estimate": 0.009368
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.1972,
+                "ci_low": 0.0,
+                "estimate": 0.09412
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1445,
+                "ci_low": 0.0,
+                "estimate": 0.07059
+              }
+            },
+            "lightgbm minus lightgbm_no_e": {
+              "average_precision": {
+                "ci_high": 0.01391,
+                "ci_low": -0.009709,
+                "estimate": 0.002825
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.08235,
+                "ci_low": -0.08222,
+                "estimate": 0.0
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.0411,
+                "ci_low": -0.05634,
+                "estimate": 0.0
+              }
+            },
+            "lightgbm minus logistic": {
+              "average_precision": {
+                "ci_high": 0.001997,
+                "ci_low": -0.04086,
+                "estimate": -0.01396
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.02276,
+                "ci_low": -0.1856,
+                "estimate": -0.08235
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.0,
+                "ci_low": -0.2027,
+                "estimate": -0.09412
+              }
+            },
+            "logistic minus epss": {
+              "average_precision": {
+                "ci_high": 0.06192,
+                "ci_low": 0.01474,
+                "estimate": 0.02927
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.3816,
+                "ci_low": 0.1194,
+                "estimate": 0.2471
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3291,
+                "ci_low": 0.1282,
+                "estimate": 0.2235
+              }
+            },
+            "logistic minus logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.04687,
+                "ci_low": 0.007086,
+                "estimate": 0.01929
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.08144,
+                "ci_low": -0.08794,
+                "estimate": 0.0
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2772,
+                "ci_low": 0.08972,
+                "estimate": 0.1765
+              }
+            },
+            "logistic minus logistic_no_e": {
+              "average_precision": {
+                "ci_high": 0.02762,
+                "ci_low": 0.0008164,
+                "estimate": 0.008996
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.08336,
+                "ci_low": 0.0,
+                "estimate": 0.03529
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.09805,
+                "ci_low": -0.01111,
+                "estimate": 0.03529
+              }
+            },
+            "main minus cvss_bands": {
+              "average_precision": {
+                "ci_high": 0.02913,
+                "ci_low": 0.004518,
+                "estimate": 0.01151
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.09075,
+                "ci_low": -0.1252,
+                "estimate": -0.02353
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1476,
+                "ci_low": 0.008083,
+                "estimate": 0.07807
+              }
+            },
+            "main minus cvss_rule": {
+              "average_precision": {
+                "ci_high": 0.0297,
+                "ci_low": 0.005391,
+                "estimate": 0.01229
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.09081,
+                "ci_low": -0.1251,
+                "estimate": -0.02353
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1476,
+                "ci_low": 0.008083,
+                "estimate": 0.07807
+              }
+            },
+            "main minus epss": {
+              "average_precision": {
+                "ci_high": 0.03387,
+                "ci_low": 0.006762,
+                "estimate": 0.01531
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.2892,
+                "ci_low": 0.02628,
+                "estimate": 0.1647
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2169,
+                "ci_low": 0.04814,
+                "estimate": 0.1294
+              }
+            }
+          },
+          "epss_coverage": 0.9993,
+          "mean_predicted": {
+            "cvss_bands": 0.004389,
+            "lightgbm": 0.001461,
+            "lightgbm_no_cvss": 0.001465,
+            "lightgbm_no_e": 0.001509,
+            "logistic": 0.002496,
+            "logistic_no_cvss": 0.003266,
+            "logistic_no_e": 0.002529,
+            "main": 0.001461
+          },
+          "models": {
+            "cvss_bands": {
+              "average_precision": {
+                "ci_high": 0.01409,
+                "ci_low": 0.006185,
+                "estimate": 0.009791
+              },
+              "brier": {
+                "ci_high": 0.002397,
+                "ci_low": 0.001562,
+                "estimate": 0.001948
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.5732,
+                "ci_low": 0.3531,
+                "estimate": 0.4706
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1064,
+                "ci_low": 0.06534,
+                "estimate": 0.08664
+              }
+            },
+            "cvss_rule": {
+              "average_precision": {
+                "ci_high": 0.01334,
+                "ci_low": 0.00548,
+                "estimate": 0.009016
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.5732,
+                "ci_low": 0.3531,
+                "estimate": 0.4706
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1064,
+                "ci_low": 0.06534,
+                "estimate": 0.08664
+              }
+            },
+            "epss": {
+              "average_precision": {
+                "ci_high": 0.00911,
+                "ci_low": 0.004193,
+                "estimate": 0.005995
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.3856,
+                "ci_low": 0.1977,
+                "estimate": 0.2824
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.08334,
+                "ci_low": 0.0,
+                "estimate": 0.03529
+              }
+            },
+            "lightgbm": {
+              "average_precision": {
+                "ci_high": 0.04097,
+                "ci_low": 0.01256,
+                "estimate": 0.0213
+              },
+              "brier": {
+                "ci_high": 0.002455,
+                "ci_low": 0.001628,
+                "estimate": 0.00201
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.5572,
+                "ci_low": 0.3431,
+                "estimate": 0.4471
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.243,
+                "ci_low": 0.08989,
+                "estimate": 0.1647
+              }
+            },
+            "lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.01969,
+                "ci_low": 0.007847,
+                "estimate": 0.01193
+              },
+              "brier": {
+                "ci_high": 0.002461,
+                "ci_low": 0.00162,
+                "estimate": 0.002002
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.4557,
+                "ci_low": 0.2561,
+                "estimate": 0.3529
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1538,
+                "ci_low": 0.03448,
+                "estimate": 0.09412
+              }
+            },
+            "lightgbm_no_e": {
+              "average_precision": {
+                "ci_high": 0.03571,
+                "ci_low": 0.01132,
+                "estimate": 0.01848
+              },
+              "brier": {
+                "ci_high": 0.002467,
+                "ci_low": 0.001624,
+                "estimate": 0.002017
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.5581,
+                "ci_low": 0.3421,
+                "estimate": 0.4471
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2528,
+                "ci_low": 0.09276,
+                "estimate": 0.1647
+              }
+            },
+            "logistic": {
+              "average_precision": {
+                "ci_high": 0.06855,
+                "ci_low": 0.02056,
+                "estimate": 0.03526
+              },
+              "brier": {
+                "ci_high": 0.002441,
+                "ci_low": 0.001641,
+                "estimate": 0.002005
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.6374,
+                "ci_low": 0.4286,
+                "estimate": 0.5294
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.353,
+                "ci_low": 0.1707,
+                "estimate": 0.2588
+              }
+            },
+            "logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.02636,
+                "ci_low": 0.01111,
+                "estimate": 0.01597
+              },
+              "brier": {
+                "ci_high": 0.002551,
+                "ci_low": 0.001732,
+                "estimate": 0.002108
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.6334,
+                "ci_low": 0.4271,
+                "estimate": 0.5294
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1389,
+                "ci_low": 0.02532,
+                "estimate": 0.08235
+              }
+            },
+            "logistic_no_e": {
+              "average_precision": {
+                "ci_high": 0.05246,
+                "ci_low": 0.01554,
+                "estimate": 0.02627
+              },
+              "brier": {
+                "ci_high": 0.002464,
+                "ci_low": 0.001653,
+                "estimate": 0.002022
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.6,
+                "ci_low": 0.3932,
+                "estimate": 0.4941
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3095,
+                "ci_low": 0.1341,
+                "estimate": 0.2235
+              }
+            },
+            "main": {
+              "average_precision": {
+                "ci_high": 0.04097,
+                "ci_low": 0.01256,
+                "estimate": 0.0213
+              },
+              "brier": {
+                "ci_high": 0.002455,
+                "ci_low": 0.001628,
+                "estimate": 0.00201
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.5572,
+                "ci_low": 0.3431,
+                "estimate": 0.4471
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.243,
+                "ci_low": 0.08989,
+                "estimate": 0.1647
+              }
+            }
+          },
+          "observed_rate": 0.001957,
+          "positives": 85,
+          "workloads": {
+            "rule_workload": 0.05432,
+            "top_1pct": 0.01
+          }
+        },
+        "all": {
+          "cves": 43515,
+          "differences": {
+            "cvss_bands minus lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": -0.04578,
+                "ci_low": -0.1321,
+                "estimate": -0.08361
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.02554,
+                "ci_low": -0.1827,
+                "estimate": -0.07647
+              },
+              "recall_top_1pct": {
+                "ci_high": -0.08525,
+                "ci_low": -0.212,
+                "estimate": -0.143
+              }
+            },
+            "cvss_bands minus logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": -0.04418,
+                "ci_low": -0.1294,
+                "estimate": -0.08179
+              },
+              "recall_rule_workload": {
+                "ci_high": -0.1401,
+                "ci_low": -0.3305,
+                "estimate": -0.2294
+              },
+              "recall_top_1pct": {
+                "ci_high": -0.06249,
+                "ci_low": -0.1818,
+                "estimate": -0.1195
+              }
+            },
+            "lightgbm minus epss": {
+              "average_precision": {
+                "ci_high": 0.2077,
+                "ci_low": 0.09432,
+                "estimate": 0.1463
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.5062,
+                "ci_low": 0.3198,
+                "estimate": 0.4176
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3696,
+                "ci_low": 0.2208,
+                "estimate": 0.2882
+              }
+            },
+            "lightgbm minus lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.08985,
+                "ci_low": 0.02961,
+                "estimate": 0.05636
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.212,
+                "ci_low": 0.08379,
+                "estimate": 0.1471
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1747,
+                "ci_low": 0.05027,
+                "estimate": 0.1059
+              }
+            },
+            "lightgbm minus lightgbm_no_e": {
+              "average_precision": {
+                "ci_high": 0.07901,
+                "ci_low": 0.02463,
+                "estimate": 0.04824
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.129,
+                "ci_low": 0.006574,
+                "estimate": 0.06471
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1173,
+                "ci_low": 0.005811,
+                "estimate": 0.05294
+              }
+            },
+            "lightgbm minus logistic": {
+              "average_precision": {
+                "ci_high": 0.00313,
+                "ci_low": -0.08341,
+                "estimate": -0.03828
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.03957,
+                "ci_low": -0.09556,
+                "estimate": -0.02941
+              },
+              "recall_top_1pct": {
+                "ci_high": -0.01129,
+                "ci_low": -0.1375,
+                "estimate": -0.07735
+              }
+            },
+            "logistic minus epss": {
+              "average_precision": {
+                "ci_high": 0.253,
+                "ci_low": 0.1235,
+                "estimate": 0.1846
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.5394,
+                "ci_low": 0.35,
+                "estimate": 0.4471
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.4439,
+                "ci_low": 0.2976,
+                "estimate": 0.3656
+              }
+            },
+            "logistic minus logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.1458,
+                "ci_low": 0.05549,
+                "estimate": 0.09646
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.07955,
+                "ci_low": -0.03593,
+                "estimate": 0.02353
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2805,
+                "ci_low": 0.1446,
+                "estimate": 0.2068
+              }
+            },
+            "logistic minus logistic_no_e": {
+              "average_precision": {
+                "ci_high": 0.1152,
+                "ci_low": 0.04604,
+                "estimate": 0.07808
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.1029,
+                "ci_low": 0.02338,
+                "estimate": 0.06471
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1749,
+                "ci_low": 0.07453,
+                "estimate": 0.1244
+              }
+            },
+            "main minus cvss_bands": {
+              "average_precision": {
+                "ci_high": 0.203,
+                "ci_low": 0.08974,
+                "estimate": 0.14
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.3185,
+                "ci_low": 0.1386,
+                "estimate": 0.2235
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3258,
+                "ci_low": 0.1868,
+                "estimate": 0.2489
+              }
+            },
+            "main minus cvss_rule": {
+              "average_precision": {
+                "ci_high": 0.2053,
+                "ci_low": 0.09195,
+                "estimate": 0.142
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.3189,
+                "ci_low": 0.1386,
+                "estimate": 0.2235
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3258,
+                "ci_low": 0.1868,
+                "estimate": 0.2489
+              }
+            },
+            "main minus epss": {
+              "average_precision": {
+                "ci_high": 0.2077,
+                "ci_low": 0.09432,
+                "estimate": 0.1463
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.5062,
+                "ci_low": 0.3198,
+                "estimate": 0.4176
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3696,
+                "ci_low": 0.2208,
+                "estimate": 0.2882
+              }
+            }
+          },
+          "epss_coverage": 0.9981,
+          "mean_predicted": {
+            "cvss_bands": 0.004398,
+            "lightgbm": 0.001722,
+            "lightgbm_no_cvss": 0.001669,
+            "lightgbm_no_e": 0.001696,
+            "logistic": 0.002819,
+            "logistic_no_cvss": 0.003471,
+            "logistic_no_e": 0.002731,
+            "main": 0.001722
+          },
+          "models": {
+            "cvss_bands": {
+              "average_precision": {
+                "ci_high": 0.01911,
+                "ci_low": 0.01067,
+                "estimate": 0.01453
+              },
+              "brier": {
+                "ci_high": 0.004435,
+                "ci_low": 0.003303,
+                "estimate": 0.003861
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.4464,
+                "ci_low": 0.3077,
+                "estimate": 0.3765
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.08226,
+                "ci_low": 0.05644,
+                "estimate": 0.06875
+              }
+            },
+            "cvss_rule": {
+              "average_precision": {
+                "ci_high": 0.01712,
+                "ci_low": 0.008923,
+                "estimate": 0.01255
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.446,
+                "ci_low": 0.3077,
+                "estimate": 0.3765
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.08226,
+                "ci_low": 0.05644,
+                "estimate": 0.06875
+              }
+            },
+            "epss": {
+              "average_precision": {
+                "ci_high": 0.01889,
+                "ci_low": 0.005277,
+                "estimate": 0.008189
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.2419,
+                "ci_low": 0.1278,
+                "estimate": 0.1824
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.05849,
+                "ci_low": 0.006134,
+                "estimate": 0.02941
+              }
+            },
+            "lightgbm": {
+              "average_precision": {
+                "ci_high": 0.2185,
+                "ci_low": 0.1047,
+                "estimate": 0.1545
+              },
+              "brier": {
+                "ci_high": 0.004128,
+                "ci_low": 0.003078,
+                "estimate": 0.003605
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.6748,
+                "ci_low": 0.5276,
+                "estimate": 0.6
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3937,
+                "ci_low": 0.256,
+                "estimate": 0.3176
+              }
+            },
+            "lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.1459,
+                "ci_low": 0.05989,
+                "estimate": 0.09814
+              },
+              "brier": {
+                "ci_high": 0.004244,
+                "ci_low": 0.003155,
+                "estimate": 0.003693
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.5302,
+                "ci_low": 0.3772,
+                "estimate": 0.4529
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2769,
+                "ci_low": 0.1543,
+                "estimate": 0.2118
+              }
+            },
+            "lightgbm_no_e": {
+              "average_precision": {
+                "ci_high": 0.1548,
+                "ci_low": 0.06699,
+                "estimate": 0.1063
+              },
+              "brier": {
+                "ci_high": 0.004279,
+                "ci_low": 0.00317,
+                "estimate": 0.003714
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.6078,
+                "ci_low": 0.4562,
+                "estimate": 0.5353
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3296,
+                "ci_low": 0.2013,
+                "estimate": 0.2647
+              }
+            },
+            "logistic": {
+              "average_precision": {
+                "ci_high": 0.2619,
+                "ci_low": 0.1316,
+                "estimate": 0.1928
+              },
+              "brier": {
+                "ci_high": 0.003995,
+                "ci_low": 0.002995,
+                "estimate": 0.003479
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.703,
+                "ci_low": 0.5569,
+                "estimate": 0.6294
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.471,
+                "ci_low": 0.3297,
+                "estimate": 0.395
+              }
+            },
+            "logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.1428,
+                "ci_low": 0.05788,
+                "estimate": 0.09632
+              },
+              "brier": {
+                "ci_high": 0.004299,
+                "ci_low": 0.003218,
+                "estimate": 0.003744
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.6846,
+                "ci_low": 0.5352,
+                "estimate": 0.6059
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2468,
+                "ci_low": 0.1333,
+                "estimate": 0.1882
+              }
+            },
+            "logistic_no_e": {
+              "average_precision": {
+                "ci_high": 0.1677,
+                "ci_low": 0.07226,
+                "estimate": 0.1147
+              },
+              "brier": {
+                "ci_high": 0.004211,
+                "ci_low": 0.003161,
+                "estimate": 0.003672
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.6376,
+                "ci_low": 0.4937,
+                "estimate": 0.5647
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3438,
+                "ci_low": 0.2089,
+                "estimate": 0.2706
+              }
+            },
+            "main": {
+              "average_precision": {
+                "ci_high": 0.2185,
+                "ci_low": 0.1047,
+                "estimate": 0.1545
+              },
+              "brier": {
+                "ci_high": 0.004128,
+                "ci_low": 0.003078,
+                "estimate": 0.003605
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.6748,
+                "ci_low": 0.5276,
+                "estimate": 0.6
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3937,
+                "ci_low": 0.256,
+                "estimate": 0.3176
+              }
+            }
+          },
+          "observed_rate": 0.003907,
+          "positives": 170,
+          "workloads": {
+            "rule_workload": 0.05476,
+            "top_1pct": 0.01
+          }
+        },
+        "scored": {
+          "cves": 30734,
+          "differences": {
+            "cvss_bands minus lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": -0.01442,
+                "ci_low": -0.0649,
+                "estimate": -0.03433
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.07396,
+                "ci_low": -0.1758,
+                "estimate": -0.05224
+              },
+              "recall_top_1pct": {
+                "ci_high": -0.04042,
+                "ci_low": -0.1677,
+                "estimate": -0.1026
+              }
+            },
+            "cvss_bands minus logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": -0.01703,
+                "ci_low": -0.05477,
+                "estimate": -0.02885
+              },
+              "recall_rule_workload": {
+                "ci_high": -0.0789,
+                "ci_low": -0.294,
+                "estimate": -0.1866
+              },
+              "recall_top_1pct": {
+                "ci_high": -0.01262,
+                "ci_low": -0.1207,
+                "estimate": -0.06527
+              }
+            },
+            "lightgbm minus epss": {
+              "average_precision": {
+                "ci_high": 0.1721,
+                "ci_low": 0.0677,
+                "estimate": 0.1095
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.5448,
+                "ci_low": 0.3409,
+                "estimate": 0.4403
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3675,
+                "ci_low": 0.2071,
+                "estimate": 0.2761
+              }
+            },
+            "lightgbm minus lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.1167,
+                "ci_low": 0.03615,
+                "estimate": 0.06831
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.2158,
+                "ci_low": 0.06961,
+                "estimate": 0.1418
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2266,
+                "ci_low": 0.07316,
+                "estimate": 0.1418
+              }
+            },
+            "lightgbm minus lightgbm_no_e": {
+              "average_precision": {
+                "ci_high": 0.1019,
+                "ci_low": 0.03018,
+                "estimate": 0.06033
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.1081,
+                "ci_low": 0.0,
+                "estimate": 0.0597
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1563,
+                "ci_low": 0.02188,
+                "estimate": 0.06716
+              }
+            },
+            "lightgbm minus logistic": {
+              "average_precision": {
+                "ci_high": 0.008617,
+                "ci_low": -0.09052,
+                "estimate": -0.04205
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.06522,
+                "ci_low": -0.0744,
+                "estimate": 0.0
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.007303,
+                "ci_low": -0.1397,
+                "estimate": -0.07463
+              }
+            },
+            "logistic minus epss": {
+              "average_precision": {
+                "ci_high": 0.2244,
+                "ci_low": 0.09728,
+                "estimate": 0.1516
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.5435,
+                "ci_low": 0.3419,
+                "estimate": 0.4403
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.4361,
+                "ci_low": 0.2786,
+                "estimate": 0.3507
+              }
+            },
+            "logistic minus logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.1757,
+                "ci_low": 0.07183,
+                "estimate": 0.1158
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.06618,
+                "ci_low": -0.0584,
+                "estimate": 0.007463
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3356,
+                "ci_low": 0.1804,
+                "estimate": 0.2537
+              }
+            },
+            "logistic minus logistic_no_e": {
+              "average_precision": {
+                "ci_high": 0.1432,
+                "ci_low": 0.05595,
+                "estimate": 0.095
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.1364,
+                "ci_low": 0.03377,
+                "estimate": 0.08209
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2173,
+                "ci_low": 0.09021,
+                "estimate": 0.1493
+              }
+            },
+            "main minus cvss_bands": {
+              "average_precision": {
+                "ci_high": 0.1624,
+                "ci_low": 0.06523,
+                "estimate": 0.1026
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.2955,
+                "ci_low": 0.08406,
+                "estimate": 0.194
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3319,
+                "ci_low": 0.1789,
+                "estimate": 0.2444
+              }
+            },
+            "main minus cvss_rule": {
+              "average_precision": {
+                "ci_high": 0.1644,
+                "ci_low": 0.06761,
+                "estimate": 0.1044
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.2962,
+                "ci_low": 0.08406,
+                "estimate": 0.194
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3319,
+                "ci_low": 0.1789,
+                "estimate": 0.2444
+              }
+            },
+            "main minus epss": {
+              "average_precision": {
+                "ci_high": 0.1721,
+                "ci_low": 0.0677,
+                "estimate": 0.1095
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.5448,
+                "ci_low": 0.3409,
+                "estimate": 0.4403
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3675,
+                "ci_low": 0.2071,
+                "estimate": 0.2761
+              }
+            }
+          },
+          "epss_coverage": 0.9983,
+          "mean_predicted": {
+            "cvss_bands": 0.004461,
+            "lightgbm": 0.001577,
+            "lightgbm_no_cvss": 0.00146,
+            "lightgbm_no_e": 0.001598,
+            "logistic": 0.002864,
+            "logistic_no_cvss": 0.003701,
+            "logistic_no_e": 0.002767,
+            "main": 0.001577
+          },
+          "models": {
+            "cvss_bands": {
+              "average_precision": {
+                "ci_high": 0.0222,
+                "ci_low": 0.01259,
+                "estimate": 0.01692
+              },
+              "brier": {
+                "ci_high": 0.005072,
+                "ci_low": 0.003634,
+                "estimate": 0.004298
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.5609,
+                "ci_low": 0.3915,
+                "estimate": 0.4776
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.07254,
+                "ci_low": 0.05068,
+                "estimate": 0.0616
+              }
+            },
+            "cvss_rule": {
+              "average_precision": {
+                "ci_high": 0.02042,
+                "ci_low": 0.01072,
+                "estimate": 0.0151
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.5609,
+                "ci_low": 0.3914,
+                "estimate": 0.4776
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.07254,
+                "ci_low": 0.05068,
+                "estimate": 0.0616
+              }
+            },
+            "epss": {
+              "average_precision": {
+                "ci_high": 0.02661,
+                "ci_low": 0.00553,
+                "estimate": 0.01005
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.3104,
+                "ci_low": 0.1586,
+                "estimate": 0.2313
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.06273,
+                "ci_low": 0.005977,
+                "estimate": 0.02985
+              }
+            },
+            "lightgbm": {
+              "average_precision": {
+                "ci_high": 0.1814,
+                "ci_low": 0.08146,
+                "estimate": 0.1196
+              },
+              "brier": {
+                "ci_high": 0.004886,
+                "ci_low": 0.003486,
+                "estimate": 0.004149
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.7464,
+                "ci_low": 0.5853,
+                "estimate": 0.6716
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3937,
+                "ci_low": 0.2393,
+                "estimate": 0.306
+              }
+            },
+            "lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.08315,
+                "ci_low": 0.03049,
+                "estimate": 0.05125
+              },
+              "brier": {
+                "ci_high": 0.005042,
+                "ci_low": 0.003614,
+                "estimate": 0.004277
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.6132,
+                "ci_low": 0.4355,
+                "estimate": 0.5299
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2263,
+                "ci_low": 0.102,
+                "estimate": 0.1642
+              }
+            },
+            "lightgbm_no_e": {
+              "average_precision": {
+                "ci_high": 0.09227,
+                "ci_low": 0.04112,
+                "estimate": 0.05923
+              },
+              "brier": {
+                "ci_high": 0.005089,
+                "ci_low": 0.003632,
+                "estimate": 0.004308
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.6947,
+                "ci_low": 0.5343,
+                "estimate": 0.6119
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3019,
+                "ci_low": 0.1619,
+                "estimate": 0.2388
+              }
+            },
+            "logistic": {
+              "average_precision": {
+                "ci_high": 0.2374,
+                "ci_low": 0.1108,
+                "estimate": 0.1616
+              },
+              "brier": {
+                "ci_high": 0.004675,
+                "ci_low": 0.003373,
+                "estimate": 0.004001
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.7481,
+                "ci_low": 0.595,
+                "estimate": 0.6716
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.4641,
+                "ci_low": 0.3083,
+                "estimate": 0.3806
+              }
+            },
+            "logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.07281,
+                "ci_low": 0.03284,
+                "estimate": 0.04577
+              },
+              "brier": {
+                "ci_high": 0.005113,
+                "ci_low": 0.003713,
+                "estimate": 0.00437
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.741,
+                "ci_low": 0.5854,
+                "estimate": 0.6642
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1812,
+                "ci_low": 0.0763,
+                "estimate": 0.1269
+              }
+            },
+            "logistic_no_e": {
+              "average_precision": {
+                "ci_high": 0.1082,
+                "ci_low": 0.0468,
+                "estimate": 0.06661
+              },
+              "brier": {
+                "ci_high": 0.004992,
+                "ci_low": 0.003628,
+                "estimate": 0.004268
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.6644,
+                "ci_low": 0.512,
+                "estimate": 0.5896
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3022,
+                "ci_low": 0.1667,
+                "estimate": 0.2313
+              }
+            },
+            "main": {
+              "average_precision": {
+                "ci_high": 0.1814,
+                "ci_low": 0.08146,
+                "estimate": 0.1196
+              },
+              "brier": {
+                "ci_high": 0.004886,
+                "ci_low": 0.003486,
+                "estimate": 0.004149
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.7464,
+                "ci_low": 0.5853,
+                "estimate": 0.6716
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3937,
+                "ci_low": 0.2393,
+                "estimate": 0.306
+              }
+            }
+          },
+          "observed_rate": 0.00436,
+          "positives": 134,
+          "workloads": {
+            "rule_workload": 0.07754,
+            "top_1pct": 0.01
+          }
+        },
+        "scored_after_7d": {
+          "cves": 30667,
+          "differences": {
+            "cvss_bands minus lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.002927,
+                "ci_low": -0.01814,
+                "estimate": -0.003652
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.3052,
+                "ci_low": -0.01431,
+                "estimate": 0.1493
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.0521,
+                "ci_low": -0.09113,
+                "estimate": -0.01194
+              }
+            },
+            "cvss_bands minus logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.0006825,
+                "ci_low": -0.01653,
+                "estimate": -0.0044
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.1171,
+                "ci_low": -0.1522,
+                "estimate": -0.01493
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.0659,
+                "ci_low": -0.06424,
+                "estimate": 0.002985
+              }
+            },
+            "lightgbm minus epss": {
+              "average_precision": {
+                "ci_high": 0.05461,
+                "ci_low": 0.01002,
+                "estimate": 0.02454
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.3684,
+                "ci_low": 0.06335,
+                "estimate": 0.209
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2833,
+                "ci_low": 0.08107,
+                "estimate": 0.1791
+              }
+            },
+            "lightgbm minus lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.04002,
+                "ci_low": 0.004043,
+                "estimate": 0.01649
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.2535,
+                "ci_low": 0.01587,
+                "estimate": 0.1343
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2076,
+                "ci_low": 0.04478,
+                "estimate": 0.1194
+              }
+            },
+            "lightgbm minus lightgbm_no_e": {
+              "average_precision": {
+                "ci_high": 0.02423,
+                "ci_low": -0.01386,
+                "estimate": 0.005146
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.1071,
+                "ci_low": -0.05087,
+                "estimate": 0.02985
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.07579,
+                "ci_low": -0.06061,
+                "estimate": 0.0
+              }
+            },
+            "lightgbm minus logistic": {
+              "average_precision": {
+                "ci_high": 0.01369,
+                "ci_low": -0.04458,
+                "estimate": -0.01069
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.1061,
+                "ci_low": -0.1034,
+                "estimate": 0.0
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.04841,
+                "ci_low": -0.1967,
+                "estimate": -0.07463
+              }
+            },
+            "logistic minus epss": {
+              "average_precision": {
+                "ci_high": 0.07693,
+                "ci_low": 0.0142,
+                "estimate": 0.03523
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.3662,
+                "ci_low": 0.05552,
+                "estimate": 0.209
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3659,
+                "ci_low": 0.1363,
+                "estimate": 0.2537
+              }
+            },
+            "logistic minus logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.06054,
+                "ci_low": 0.008544,
+                "estimate": 0.02643
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.0492,
+                "ci_low": -0.1091,
+                "estimate": -0.02985
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3333,
+                "ci_low": 0.09088,
+                "estimate": 0.209
+              }
+            },
+            "logistic minus logistic_no_e": {
+              "average_precision": {
+                "ci_high": 0.03639,
+                "ci_low": 0.0008662,
+                "estimate": 0.01218
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.1035,
+                "ci_low": 0.0,
+                "estimate": 0.04478
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1213,
+                "ci_low": -0.01562,
+                "estimate": 0.04478
+              }
+            },
+            "main minus cvss_bands": {
+              "average_precision": {
+                "ci_high": 0.05071,
+                "ci_low": 0.007614,
+                "estimate": 0.02014
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.1277,
+                "ci_low": -0.1403,
+                "estimate": -0.01493
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2273,
+                "ci_low": 0.03748,
+                "estimate": 0.1313
+              }
+            },
+            "main minus cvss_rule": {
+              "average_precision": {
+                "ci_high": 0.0515,
+                "ci_low": 0.008223,
+                "estimate": 0.0208
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.1281,
+                "ci_low": -0.1403,
+                "estimate": -0.01493
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2273,
+                "ci_low": 0.03748,
+                "estimate": 0.1313
+              }
+            },
+            "main minus epss": {
+              "average_precision": {
+                "ci_high": 0.05461,
+                "ci_low": 0.01002,
+                "estimate": 0.02454
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.3684,
+                "ci_low": 0.06335,
+                "estimate": 0.209
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.2833,
+                "ci_low": 0.08107,
+                "estimate": 0.1791
+              }
+            }
+          },
+          "epss_coverage": 0.9998,
+          "mean_predicted": {
+            "cvss_bands": 0.004448,
+            "lightgbm": 0.001449,
+            "lightgbm_no_cvss": 0.001412,
+            "lightgbm_no_e": 0.001552,
+            "logistic": 0.002603,
+            "logistic_no_cvss": 0.003603,
+            "logistic_no_e": 0.002673,
+            "main": 0.001449
+          },
+          "models": {
+            "cvss_bands": {
+              "average_precision": {
+                "ci_high": 0.01631,
+                "ci_low": 0.007099,
+                "estimate": 0.01166
+              },
+              "brier": {
+                "ci_high": 0.002682,
+                "ci_low": 0.001671,
+                "estimate": 0.002169
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.703,
+                "ci_low": 0.4628,
+                "estimate": 0.597
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.09244,
+                "ci_low": 0.06041,
+                "estimate": 0.07761
+              }
+            },
+            "cvss_rule": {
+              "average_precision": {
+                "ci_high": 0.0157,
+                "ci_low": 0.006427,
+                "estimate": 0.011
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.7018,
+                "ci_low": 0.4628,
+                "estimate": 0.597
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.09244,
+                "ci_low": 0.06041,
+                "estimate": 0.07761
+              }
+            },
+            "epss": {
+              "average_precision": {
+                "ci_high": 0.01198,
+                "ci_low": 0.004634,
+                "estimate": 0.007259
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.4874,
+                "ci_low": 0.2542,
+                "estimate": 0.3731
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.07274,
+                "ci_low": 0.0,
+                "estimate": 0.02985
+              }
+            },
+            "lightgbm": {
+              "average_precision": {
+                "ci_high": 0.06353,
+                "ci_low": 0.01733,
+                "estimate": 0.0318
+              },
+              "brier": {
+                "ci_high": 0.002736,
+                "ci_low": 0.00171,
+                "estimate": 0.002207
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.6981,
+                "ci_low": 0.4528,
+                "estimate": 0.5821
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3077,
+                "ci_low": 0.1094,
+                "estimate": 0.209
+              }
+            },
+            "lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.03086,
+                "ci_low": 0.009177,
+                "estimate": 0.01532
+              },
+              "brier": {
+                "ci_high": 0.002724,
+                "ci_low": 0.001685,
+                "estimate": 0.002195
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.5692,
+                "ci_low": 0.3226,
+                "estimate": 0.4478
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1642,
+                "ci_low": 0.02857,
+                "estimate": 0.08955
+              }
+            },
+            "lightgbm_no_e": {
+              "average_precision": {
+                "ci_high": 0.05412,
+                "ci_low": 0.01484,
+                "estimate": 0.02666
+              },
+              "brier": {
+                "ci_high": 0.002743,
+                "ci_low": 0.001735,
+                "estimate": 0.002228
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.6725,
+                "ci_low": 0.431,
+                "estimate": 0.5522
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3,
+                "ci_low": 0.1045,
+                "estimate": 0.209
+              }
+            },
+            "logistic": {
+              "average_precision": {
+                "ci_high": 0.08507,
+                "ci_low": 0.02123,
+                "estimate": 0.04249
+              },
+              "brier": {
+                "ci_high": 0.002738,
+                "ci_low": 0.001773,
+                "estimate": 0.002243
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.6984,
+                "ci_low": 0.4558,
+                "estimate": 0.5821
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3913,
+                "ci_low": 0.1667,
+                "estimate": 0.2836
+              }
+            },
+            "logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.02875,
+                "ci_low": 0.01061,
+                "estimate": 0.01606
+              },
+              "brier": {
+                "ci_high": 0.00291,
+                "ci_low": 0.001902,
+                "estimate": 0.002385
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.7297,
+                "ci_low": 0.4833,
+                "estimate": 0.6119
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.141,
+                "ci_low": 0.0147,
+                "estimate": 0.07463
+              }
+            },
+            "logistic_no_e": {
+              "average_precision": {
+                "ci_high": 0.06434,
+                "ci_low": 0.01538,
+                "estimate": 0.03031
+              },
+              "brier": {
+                "ci_high": 0.002765,
+                "ci_low": 0.001797,
+                "estimate": 0.002268
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.6552,
+                "ci_low": 0.4067,
+                "estimate": 0.5373
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3333,
+                "ci_low": 0.129,
+                "estimate": 0.2388
+              }
+            },
+            "main": {
+              "average_precision": {
+                "ci_high": 0.06353,
+                "ci_low": 0.01733,
+                "estimate": 0.0318
+              },
+              "brier": {
+                "ci_high": 0.002736,
+                "ci_low": 0.00171,
+                "estimate": 0.002207
+              },
+              "recall_rule_workload": {
+                "ci_high": 0.6981,
+                "ci_low": 0.4528,
+                "estimate": 0.5821
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.3077,
+                "ci_low": 0.1094,
+                "estimate": 0.209
+              }
+            }
+          },
+          "observed_rate": 0.002185,
+          "positives": 67,
+          "workloads": {
+            "rule_workload": 0.07692,
+            "top_1pct": 0.01
+          }
+        },
+        "unscored": {
+          "cves": 12781,
+          "differences": {
+            "cvss_bands minus lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": -0.1245,
+                "ci_low": -0.4271,
+                "estimate": -0.2654
+              },
+              "recall_top_1pct": {
+                "ci_high": -0.24,
+                "ci_low": -0.5525,
+                "estimate": -0.3789
+              }
+            },
+            "cvss_bands minus logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": -0.1368,
+                "ci_low": -0.4412,
+                "estimate": -0.282
+              },
+              "recall_top_1pct": {
+                "ci_high": -0.2756,
+                "ci_low": -0.6077,
+                "estimate": -0.4067
+              }
+            },
+            "lightgbm minus epss": {
+              "average_precision": {
+                "ci_high": 0.4153,
+                "ci_low": 0.1158,
+                "estimate": 0.255
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.5152,
+                "ci_low": 0.1667,
+                "estimate": 0.3558
+              }
+            },
+            "lightgbm minus lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.001627,
+                "ci_low": -0.02165,
+                "estimate": -0.008315
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.05714,
+                "ci_low": -0.1282,
+                "estimate": -0.005278
+              }
+            },
+            "lightgbm minus lightgbm_no_e": {
+              "average_precision": {
+                "ci_high": 0.004432,
+                "ci_low": -0.01304,
+                "estimate": -0.003271
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.07208,
+                "ci_low": -0.08108,
+                "estimate": 0.0225
+              }
+            },
+            "lightgbm minus logistic": {
+              "average_precision": {
+                "ci_high": -0.01085,
+                "ci_low": -0.08504,
+                "estimate": -0.04233
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.02317,
+                "ci_low": -0.2188,
+                "estimate": -0.08861
+              }
+            },
+            "logistic minus epss": {
+              "average_precision": {
+                "ci_high": 0.4573,
+                "ci_low": 0.1496,
+                "estimate": 0.2973
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.6154,
+                "ci_low": 0.25,
+                "estimate": 0.4444
+              }
+            },
+            "logistic minus logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.04424,
+                "ci_low": -0.0003913,
+                "estimate": 0.01735
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.1023,
+                "ci_low": -0.0625,
+                "estimate": 0.05556
+              }
+            },
+            "logistic minus logistic_no_e": {
+              "average_precision": {
+                "ci_high": 0.03444,
+                "ci_low": 0.001158,
+                "estimate": 0.0143
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.07692,
+                "ci_low": -0.01843,
+                "estimate": 0.02778
+              }
+            },
+            "main minus cvss_bands": {
+              "average_precision": {
+                "ci_high": 0.4178,
+                "ci_low": 0.1176,
+                "estimate": 0.257
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.5086,
+                "ci_low": 0.2042,
+                "estimate": 0.3736
+              }
+            },
+            "main minus epss": {
+              "average_precision": {
+                "ci_high": 0.4153,
+                "ci_low": 0.1158,
+                "estimate": 0.255
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.5152,
+                "ci_low": 0.1667,
+                "estimate": 0.3558
+              }
+            }
+          },
+          "epss_coverage": 0.9977,
+          "mean_predicted": {
+            "cvss_bands": 0.004247,
+            "lightgbm": 0.002073,
+            "lightgbm_no_cvss": 0.00217,
+            "lightgbm_no_e": 0.00193,
+            "logistic": 0.002711,
+            "logistic_no_cvss": 0.002918,
+            "logistic_no_e": 0.002642,
+            "main": 0.002073
+          },
+          "models": {
+            "cvss_bands": {
+              "average_precision": {
+                "ci_high": 0.003834,
+                "ci_low": 0.001956,
+                "estimate": 0.002817
+              },
+              "brier": {
+                "ci_high": 0.003819,
+                "ci_low": 0.001957,
+                "estimate": 0.002811
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.01,
+                "ci_low": 0.01,
+                "estimate": 0.01
+              }
+            },
+            "cvss_rule": {
+              "average_precision": {
+                "ci_high": 0.003834,
+                "ci_low": 0.001956,
+                "estimate": 0.002817
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.01,
+                "ci_low": 0.01,
+                "estimate": 0.01
+              }
+            },
+            "epss": {
+              "average_precision": {
+                "ci_high": 0.01055,
+                "ci_low": 0.002605,
+                "estimate": 0.004836
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.09091,
+                "ci_low": 0.0,
+                "estimate": 0.02778
+              }
+            },
+            "lightgbm": {
+              "average_precision": {
+                "ci_high": 0.4205,
+                "ci_low": 0.1198,
+                "estimate": 0.2599
+              },
+              "brier": {
+                "ci_high": 0.003157,
+                "ci_low": 0.00152,
+                "estimate": 0.002296
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.5186,
+                "ci_low": 0.2142,
+                "estimate": 0.3836
+              }
+            },
+            "lightgbm_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.4298,
+                "ci_low": 0.1271,
+                "estimate": 0.2682
+              },
+              "brier": {
+                "ci_high": 0.003143,
+                "ci_low": 0.001517,
+                "estimate": 0.002288
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.5625,
+                "ci_low": 0.25,
+                "estimate": 0.3889
+              }
+            },
+            "lightgbm_no_e": {
+              "average_precision": {
+                "ci_high": 0.4238,
+                "ci_low": 0.1218,
+                "estimate": 0.2631
+              },
+              "brier": {
+                "ci_high": 0.003155,
+                "ci_low": 0.001516,
+                "estimate": 0.002287
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.5333,
+                "ci_low": 0.2105,
+                "estimate": 0.3611
+              }
+            },
+            "logistic": {
+              "average_precision": {
+                "ci_high": 0.4646,
+                "ci_low": 0.1555,
+                "estimate": 0.3022
+              },
+              "brier": {
+                "ci_high": 0.003081,
+                "ci_low": 0.001483,
+                "estimate": 0.002225
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.6207,
+                "ci_low": 0.2903,
+                "estimate": 0.4722
+              }
+            },
+            "logistic_no_cvss": {
+              "average_precision": {
+                "ci_high": 0.4444,
+                "ci_low": 0.1399,
+                "estimate": 0.2848
+              },
+              "brier": {
+                "ci_high": 0.003093,
+                "ci_low": 0.001501,
+                "estimate": 0.00224
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.6177,
+                "ci_low": 0.2856,
+                "estimate": 0.4167
+              }
+            },
+            "logistic_no_e": {
+              "average_precision": {
+                "ci_high": 0.4477,
+                "ci_low": 0.1462,
+                "estimate": 0.2879
+              },
+              "brier": {
+                "ci_high": 0.003096,
+                "ci_low": 0.001502,
+                "estimate": 0.00224
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.6136,
+                "ci_low": 0.2857,
+                "estimate": 0.4444
+              }
+            },
+            "main": {
+              "average_precision": {
+                "ci_high": 0.4205,
+                "ci_low": 0.1198,
+                "estimate": 0.2599
+              },
+              "brier": {
+                "ci_high": 0.003157,
+                "ci_low": 0.00152,
+                "estimate": 0.002296
+              },
+              "recall_top_1pct": {
+                "ci_high": 0.5186,
+                "ci_low": 0.2142,
+                "estimate": 0.3836
+              }
+            }
+          },
+          "observed_rate": 0.002817,
+          "positives": 36,
+          "workloads": {
+            "top_1pct": 0.01
+          }
+        }
+      },
+      "tuning": {
+        "chosen": {
+          "lightgbm": {
+            "min_child_samples": 20,
+            "n_estimators": 200,
+            "num_leaves": 31,
+            "validate_ap": 0.2397
+          },
+          "logistic": {
+            "C": 3.0,
+            "validate_ap": 0.2278
+          }
+        },
+        "main": "lightgbm",
+        "search": {
+          "lightgbm": [
+            {
+              "min_child_samples": 20,
+              "n_estimators": 200,
+              "num_leaves": 7,
+              "validate_ap": 0.2329
+            },
+            {
+              "min_child_samples": 20,
+              "n_estimators": 600,
+              "num_leaves": 7,
+              "validate_ap": 0.2362
+            },
+            {
+              "min_child_samples": 100,
+              "n_estimators": 200,
+              "num_leaves": 7,
+              "validate_ap": 0.2235
+            },
+            {
+              "min_child_samples": 100,
+              "n_estimators": 600,
+              "num_leaves": 7,
+              "validate_ap": 0.2172
+            },
+            {
+              "min_child_samples": 20,
+              "n_estimators": 200,
+              "num_leaves": 31,
+              "validate_ap": 0.2397
+            },
+            {
+              "min_child_samples": 20,
+              "n_estimators": 600,
+              "num_leaves": 31,
+              "validate_ap": 0.2036
+            },
+            {
+              "min_child_samples": 100,
+              "n_estimators": 200,
+              "num_leaves": 31,
+              "validate_ap": 0.2195
+            },
+            {
+              "min_child_samples": 100,
+              "n_estimators": 600,
+              "num_leaves": 31,
+              "validate_ap": 0.193
+            }
+          ],
+          "logistic": [
+            {
+              "C": 0.01,
+              "validate_ap": 0.05896
+            },
+            {
+              "C": 0.03,
+              "validate_ap": 0.08701
+            },
+            {
+              "C": 0.1,
+              "validate_ap": 0.1626
+            },
+            {
+              "C": 0.3,
+              "validate_ap": 0.1871
+            },
+            {
+              "C": 1.0,
+              "validate_ap": 0.1865
+            },
+            {
+              "C": 3.0,
+              "validate_ap": 0.2278
+            },
+            {
+              "C": 10.0,
+              "validate_ap": 0.1966
+            }
+          ]
+        }
+      },
+      "validate": {
+        "after_7d": {
+          "cvss_bands": {
+            "average_precision": 0.008903,
+            "recall_top_1pct": 0.0774
+          },
+          "cvss_rule": {
+            "average_precision": 0.008319,
+            "recall_top_1pct": 0.0774
+          },
+          "epss": {
+            "average_precision": 0.002103,
+            "recall_top_1pct": 0.01038
+          },
+          "lightgbm": {
+            "average_precision": 0.02501,
+            "recall_top_1pct": 0.2143
+          },
+          "lightgbm_no_cvss": {
+            "average_precision": 0.01574,
+            "recall_top_1pct": 0.07143
+          },
+          "lightgbm_no_e": {
+            "average_precision": 0.01926,
+            "recall_top_1pct": 0.1667
+          },
+          "logistic": {
+            "average_precision": 0.04115,
+            "recall_top_1pct": 0.2143
+          },
+          "logistic_no_cvss": {
+            "average_precision": 0.03433,
+            "recall_top_1pct": 0.1667
+          },
+          "logistic_no_e": {
+            "average_precision": 0.03443,
+            "recall_top_1pct": 0.1905
+          }
+        },
+        "all": {
+          "cvss_bands": {
+            "average_precision": 0.01241,
+            "recall_top_1pct": 0.05636
+          },
+          "cvss_rule": {
+            "average_precision": 0.01073,
+            "recall_top_1pct": 0.05636
+          },
+          "epss": {
+            "average_precision": 0.003424,
+            "recall_top_1pct": 0.01014
+          },
+          "lightgbm": {
+            "average_precision": 0.2397,
+            "recall_top_1pct": 0.3488
+          },
+          "lightgbm_no_cvss": {
+            "average_precision": 0.09636,
+            "recall_top_1pct": 0.2326
+          },
+          "lightgbm_no_e": {
+            "average_precision": 0.1163,
+            "recall_top_1pct": 0.2674
+          },
+          "logistic": {
+            "average_precision": 0.2278,
+            "recall_top_1pct": 0.3605
+          },
+          "logistic_no_cvss": {
+            "average_precision": 0.1319,
+            "recall_top_1pct": 0.2558
+          },
+          "logistic_no_e": {
+            "average_precision": 0.1292,
+            "recall_top_1pct": 0.2442
+          }
+        }
+      }
+    }
+  },
+  "settings": {
+    "after_first_test_run": [
+      "widened the logistic regression C grid (best was on its edge on validation)",
+      "fixed exploit links to include packetstorm.news and packetstormsecurity.net, and rebuilt",
+      "added the without-CVSS and without-E fits for both model types, not only the main one"
+    ],
+    "bootstrap_resamples": 1000,
+    "cvss_features": [
+      "has_cvss",
+      "cvss_score",
+      "cvss_version",
+      "exploit_maturity",
+      "cvss_AV",
+      "cvss_AC",
+      "cvss_PR",
+      "cvss_UI",
+      "cvss_S",
+      "cvss_C",
+      "cvss_I",
+      "cvss_A"
+    ],
+    "features": [
+      "cna",
+      "cwe_first",
+      "cvss_version",
+      "source_format",
+      "exploit_maturity",
+      "cvss_AV",
+      "cvss_AC",
+      "cvss_PR",
+      "cvss_UI",
+      "cvss_S",
+      "cvss_C",
+      "cvss_I",
+      "cvss_A",
+      "has_cvss",
+      "cvss_score",
+      "n_references",
+      "n_domains",
+      "n_cwe",
+      "has_patch_ref",
+      "exploit_ref_at_publication",
+      "has_github_ref",
+      "description_words",
+      "tag_exploit",
+      "tag_patch",
+      "tag_vendor_advisory",
+      "tag_third_party_advisory",
+      "tag_technical_description",
+      "tag_issue_tracking",
+      "tag_vdb_entry",
+      "tag_mitigation",
+      "tag_release_notes",
+      "description"
+    ],
+    "lightgbm_grid_note": "best settings sit at grid corners for both labels; left as is because validation differences are within noise",
+    "min_category_count": 30,
+    "model_names": {
+      "cvss_bands": "CVSS bands (training rate per band)",
+      "cvss_rule": "CVSS rule (CNA score 9 or more)",
+      "epss": "EPSS, first daily score after publication",
+      "lightgbm": "LightGBM, all day-one inputs",
+      "lightgbm_no_cvss": "LightGBM without CVSS inputs",
+      "lightgbm_no_e": "LightGBM without exploit code maturity (E:)",
+      "logistic": "Logistic regression, all day-one inputs",
+      "logistic_no_cvss": "Logistic regression without CVSS inputs",
+      "logistic_no_e": "Logistic regression without exploit code maturity (E:)"
+    },
+    "refit": "training split only; validation picks hyperparameters and the main model",
+    "rule_threshold": 9.0,
+    "seed": 20261006,
+    "slice_names": {
+      "after_7d": "Not positive within 7 days",
+      "all": "All CVEs",
+      "scored": "CNA gave a CVSS score",
+      "scored_after_7d": "CNA gave a score, not positive within 7 days",
+      "unscored": "No CNA score"
+    },
+    "split": {
+      "test_end": "2025-12-04",
+      "train_end": "2024-06-30",
+      "validate_end": "2024-12-31"
+    },
+    "text_vocab": {
+      "lightgbm": 2000,
+      "logistic": 20000
+    },
+    "top_share": 0.01
+  }
+}

@@ -1,0 +1,76 @@
+# Data manifest for the vulnerability exploitation project.
+# Raw data is never committed. `dap vuln fetch` downloads each source to data/raw/<id>/ and checks it:
+# file sources by size and sha256, git sources by the pinned commit's tree hash, and the EPSS series
+# by the checksum list in data/vuln_epss_checksums.csv.
+# Pinned 2026-12-05. See projects/vulnerability-exploitation/data.md for how each source is used.
+
+version: 1
+retrieved: 2026-12-05
+raw_dir: data/raw
+
+sources:
+
+  - id: cvelist_v4
+    title: CVE List, JSON 4 format (frozen in June 2025; history from October 2017)
+    publisher: CVE Program (MITRE)
+    kind: git
+    format: v4
+    url: https://github.com/CVEProject/cvelist.git
+    file: repo
+    commit: b3f2c6f8825aeff7084a63fb6eb7500b84e79c99
+    tree: 50a5e05b1994cb494a50fb900c7cc200352abb8a
+    licence: CVE Program Terms of Use (https://www.cve.org/Legal/TermsOfUse)
+    used_for: [records_2020_to_march_2023]
+
+  - id: cvelist_v5
+    title: CVE List, JSON 5 format (updated about every 7 minutes)
+    publisher: CVE Program (MITRE)
+    kind: git
+    format: v5
+    url: https://github.com/CVEProject/cvelistV5.git
+    file: repo
+    commit: 483f50d01aa8c980e23114a59da8e888a114b81f
+    tree: 9b6922dcdd041fd542aa1e7adaa776f7f616a985
+    # 2026-12-05T15:18:46Z. A bulk import on 2023-03-28 added 211,148 records in one commit, so only
+    # records first added after that are used (see dap.vuln.history).
+    licence: CVE Program Terms of Use (https://www.cve.org/Legal/TermsOfUse)
+    used_for: [records_from_april_2023]
+
+  - id: kev
+    title: CISA Known Exploited Vulnerabilities catalogue, version 2026.12.04 (1,814 entries)
+    publisher: Cybersecurity and Infrastructure Security Agency (CISA)
+    url: https://raw.githubusercontent.com/cisagov/kev-data/3e9ea62d609114762f7e6d3d210bfb89eb8bac66/known_exploited_vulnerabilities.json
+    file: known_exploited_vulnerabilities.json
+    bytes: 1915270
+    sha256: ae395f250f83324e35fc64c4622d654a16646d6e0de9db652c7c74efc796d7e6
+    licence: CC0 1.0
+    used_for: [label_exploited_in_the_wild]
+
+  - id: exploitdb
+    title: Exploit Database index of exploits (files_exploits.csv)
+    publisher: OffSec
+    url: https://gitlab.com/exploit-database/exploitdb/-/raw/381c7ba0091c8f80d7f396eec49ffe2b2b2d97dd/files_exploits.csv
+    file: files_exploits.csv
+    bytes: 10680630
+    sha256: b34a8f3b968cb85814311cd0b31a34b0e19f3dc962604e0e9025a6eef1ac37a1
+    licence: GPL-2.0-or-later
+    used_for: [label_public_exploit]
+
+  - id: epss
+    title: Exploit Prediction Scoring System (EPSS) daily scores, 2021-04-14 to 2026-12-04
+    publisher: FIRST EPSS SIG (files hosted by Empirical Security, formerly Cyentia)
+    kind: series
+    url: https://www.first.org/epss/data
+    url_template: https://epss.empiricalsecurity.com/epss_scores-{date}.csv.gz
+    file: epss_scores-{date}.csv.gz
+    start: "2021-04-14"
+    end: "2026-12-04"
+    checksums: vuln_epss_checksums.csv
+    workers: 8
+    # Free to use with no registration; FIRST asks for attribution. No named licence.
+    licence: free to use, attribution requested (https://www.first.org/epss/faq)
+    attribution: >-
+      Jay Jacobs, Sasha Romanosky, Octavian Suciu, Benjamin Edwards and Armin Sarabi. Enhancing
+      Vulnerability Prioritization: Data-Driven Exploit Predictions with Community-Driven Insights.
+      2023 (EPSS scores from https://www.first.org/epss).
+    used_for: [benchmark, early_warning_analysis]

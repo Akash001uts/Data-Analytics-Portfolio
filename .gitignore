@@ -18,6 +18,7 @@ data/processed/
 *.xlsx
 *.zip
 !tests/fixtures/**
+tests/fixtures/**/__pycache__/
 
 # Editors and OS
 .vscode/

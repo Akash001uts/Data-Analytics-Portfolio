@@ -1,0 +1,172 @@
+{
+  "by_split": {
+    "out": {
+      "cves": 116719,
+      "edb_365": 0,
+      "edb_365_after_7d": 0,
+      "edb_365_with_exploit_ref": 0,
+      "edb_eligible": 0,
+      "kev_365": 0,
+      "kev_365_after_7d": 0,
+      "kev_eligible": 0
+    },
+    "test": {
+      "cves": 43515,
+      "edb_365": 432,
+      "edb_365_after_7d": 136,
+      "edb_365_with_exploit_ref": 249,
+      "edb_eligible": 43515,
+      "kev_365": 170,
+      "kev_365_after_7d": 85,
+      "kev_eligible": 43515
+    },
+    "train": {
+      "cves": 112212,
+      "edb_365": 1508,
+      "edb_365_after_7d": 649,
+      "edb_365_with_exploit_ref": 497,
+      "edb_eligible": 110796,
+      "kev_365": 335,
+      "kev_365_after_7d": 157,
+      "kev_eligible": 77167
+    },
+    "validate": {
+      "cves": 19675,
+      "edb_365": 83,
+      "edb_365_after_7d": 82,
+      "edb_365_with_exploit_ref": 0,
+      "edb_eligible": 19675,
+      "kev_365": 86,
+      "kev_365_after_7d": 42,
+      "kev_eligible": 19675
+    }
+  },
+  "by_year": {
+    "2020": {
+      "cna_cvss_share": 0.1857,
+      "cna_cwe_share": 0.2111,
+      "cves": 17118,
+      "edb_365": 446,
+      "edb_365_with_exploit_ref": 139,
+      "edb_365_within_7d": 270,
+      "epss_first_share": 0.0,
+      "from_v4": 17118,
+      "from_v5": 0,
+      "kev_365": 0,
+      "kev_eligible": 0,
+      "kev_within_7d": 0,
+      "late_in_git": 0
+    },
+    "2021": {
+      "cna_cvss_share": 0.2822,
+      "cna_cwe_share": 0.3378,
+      "cves": 19980,
+      "edb_365": 372,
+      "edb_365_with_exploit_ref": 145,
+      "edb_365_within_7d": 254,
+      "epss_first_share": 0.8157,
+      "from_v4": 19980,
+      "from_v5": 0,
+      "kev_365": 16,
+      "kev_eligible": 3469,
+      "kev_within_7d": 6,
+      "late_in_git": 0
+    },
+    "2022": {
+      "cna_cvss_share": 0.3794,
+      "cna_cwe_share": 0.4307,
+      "cves": 24958,
+      "edb_365": 274,
+      "edb_365_with_exploit_ref": 101,
+      "edb_365_within_7d": 154,
+      "epss_first_share": 0.9939,
+      "from_v4": 24958,
+      "from_v5": 0,
+      "kev_365": 112,
+      "kev_eligible": 24958,
+      "kev_within_7d": 51,
+      "late_in_git": 0
+    },
+    "2023": {
+      "cna_cvss_share": 0.5774,
+      "cna_cwe_share": 0.5614,
+      "cves": 28667,
+      "edb_365": 331,
+      "edb_365_with_exploit_ref": 91,
+      "edb_365_within_7d": 148,
+      "epss_first_share": 0.9978,
+      "from_v4": 6475,
+      "from_v5": 22192,
+      "kev_365": 145,
+      "kev_eligible": 28667,
+      "kev_within_7d": 87,
+      "late_in_git": 0
+    },
+    "2024": {
+      "cna_cvss_share": 0.6626,
+      "cna_cwe_share": 0.662,
+      "cves": 39748,
+      "edb_365": 168,
+      "edb_365_with_exploit_ref": 21,
+      "edb_365_within_7d": 34,
+      "epss_first_share": 0.9986,
+      "from_v4": 0,
+      "from_v5": 39748,
+      "kev_365": 148,
+      "kev_eligible": 39748,
+      "kev_within_7d": 78,
+      "late_in_git": 0
+    },
+    "2025": {
+      "cna_cvss_share": 0.6898,
+      "cna_cwe_share": 0.733,
+      "cves": 48449,
+      "edb_365": 432,
+      "edb_365_with_exploit_ref": 249,
+      "edb_365_within_7d": 296,
+      "epss_first_share": 0.998,
+      "from_v4": 0,
+      "from_v5": 48449,
+      "kev_365": 170,
+      "kev_eligible": 43515,
+      "kev_within_7d": 85,
+      "late_in_git": 0
+    },
+    "2026": {
+      "cna_cvss_share": 0.7373,
+      "cna_cwe_share": 0.7819,
+      "cves": 111252,
+      "edb_365": 0,
+      "edb_365_with_exploit_ref": 0,
+      "edb_365_within_7d": 0,
+      "epss_first_share": 0.9882,
+      "from_v4": 0,
+      "from_v5": 111252,
+      "kev_365": 0,
+      "kev_eligible": 0,
+      "kev_within_7d": 0,
+      "late_in_git": 0
+    }
+  },
+  "cves_as_published": 292121,
+  "epss": {
+    "days": 2052,
+    "files": 2052,
+    "rows": 470009933
+  },
+  "exploitdb_cves": 27932,
+  "history": {
+    "v4_chosen": 74222,
+    "v4_public": 69947,
+    "v5_first_added": 228085,
+    "v5_published": 222334
+  },
+  "kev_entries": 1814,
+  "records_not_parsed": 8,
+  "snapshot": "2026-12-05",
+  "v4_commit_minus_date_public_days": {
+    "median": 1.0,
+    "n": 9644,
+    "share_within_7": 0.7329
+  }
+}
