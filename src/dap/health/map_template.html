@@ -83,7 +83,8 @@
       <strong>Expected</strong> comes from a $model model trained on $features input features (disadvantage,
       income support, housing, age, birthplace, remoteness, distance to hospital, GP use and screening). Each
       area's expected rate was predicted while the area's whole SA4 region was held out of training, so the model
-      never saw that area or its closest neighbours.
+      never saw that area or the rest of its region (neighbours just across an SA4 border could still be in
+      training).
     </li>
     <li>
       $within_10 of people live in an SA3 within 10% of its expected rate. $above_20 SA3s are more than 20% above

@@ -91,7 +91,8 @@
       <strong>Expected</strong> comes from a LightGBM model trained on 42 input features (disadvantage,
       income support, housing, age, birthplace, remoteness, distance to hospital, GP use and screening). Each
       area's expected rate was predicted while the area's whole SA4 region was held out of training, so the model
-      never saw that area or its closest neighbours.
+      never saw that area or the rest of its region (neighbours just across an SA4 border could still be in
+      training).
     </li>
     <li>
       50% of people live in an SA3 within 10% of its expected rate. 39 SA3s are more than 20% above
