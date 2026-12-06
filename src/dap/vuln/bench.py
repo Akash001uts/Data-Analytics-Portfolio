@@ -592,7 +592,7 @@ def update(r: dict[str, Any], path: Path | None = None) -> bool:
 def write(r: dict[str, Any], path: Path | None = None) -> Path:
     path = Path(path or results_path())
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(r, indent=2) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(r, indent=2) + "\n", encoding="utf-8", newline="\n")
     return path
 
 
