@@ -1,6 +1,8 @@
 # Data Analytics Portfolio
 
 [![CI](https://github.com/Akash001uts/Data-Analytics-Portfolio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Akash001uts/Data-Analytics-Portfolio/actions/workflows/ci.yml)
+![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 I'm a uni student studying data analytics, and this is where I keep my data projects. The first version of this
 repo had three projects I made while I was learning: customer segmentation, sentiment analysis and an LSTM stock
@@ -14,6 +16,20 @@ tag if you want to see where I started.
 | [Avoidable hospital admissions](projects/avoidable-hospitalisations) | Which parts of Australia have more potentially preventable hospital admissions than you'd expect from their social and access profile? | Done, with an [interactive map](https://akash001uts.github.io/Data-Analytics-Portfolio/) |
 | [Sentiment analysis, redone](projects/sentiment-analysis) | When you measure it properly, how much better is a transformer than simple baselines at reading food reviews? | Done |
 | [Do stock market anomalies survive publication?](projects/anomaly-decay) | How much of a published stock market anomaly's return is still there after the paper comes out, and how far off is a backtest that knows the future? | Done |
+
+## At a glance
+
+| | |
+| --- | --- |
+| Avoidable hospital admissions | LightGBM **R² 0.55** with whole regions held out, against 0.68 with random folds, over 327 areas |
+| Sentiment analysis | TF-IDF + logistic regression **macro-F1 0.694**, against 0.593 for a zero-shot RoBERTa and 0.467 for VADER |
+| Anomalies after publication | Across 186 anomalies, the average loses **54%** of its return once the paper is out (t = -6.7) |
+| Hindsight against real time | A backtest that knows the future has a **Sharpe ratio of 1.85**, against 1.07 investing as papers came out |
+| Checks | Leakage rules written as tests, pinned data with SHA256 checks, and CI on every push |
+
+Every number above comes from the projects' `results.json` files, and each project README explains the conditions
+behind it, including what's wrong with it. It all reruns on a normal laptop from public data; see
+[Running it step by step](#running-it-step-by-step).
 
 ## Quick start
 
@@ -240,23 +256,19 @@ Everything here runs on a normal laptop, with no GPU and no accounts to sign up 
 
 ## How the repo is laid out
 
-```
-projects/
-  avoidable-hospitalisations/   the write-up, notebooks, and data.md (every source and check)
-  sentiment-analysis/           the write-up and its notebook
-  anomaly-decay/                the write-up and its notebook
-src/dap/                        the shared Python code, so tests and notebooks can import it
-  common/                       file paths, seeds, and the data manifest checker
-  health/                       downloading, cleaning, the feature allowlist, spatial stats, models and CV
-  sentiment/                    parsing and deduping the reviews, VADER, TF-IDF, the two transformers, evaluation
-  anomalies/                    periods, the decay regressions, multiple testing, factors and the real-time backtest
-tests/                          pytest tests, plus tiny made-up data in tests/fixtures
-data/manifest.yaml              where every health data file comes from, with its size and SHA256 (the data itself isn't in git)
-data/sentiment_manifest.yaml    the same for the review data
-data/anomalies_manifest.yaml    the same for the anomaly data
-reports/                        generated outputs: results.json, figures, the interactive map, the transformer caches
-LEARNINGS.md                    what I've learnt and got wrong along the way
-```
+| Path | Contents |
+| --- | --- |
+| `projects/avoidable-hospitalisations/` | The write-up, notebooks, and `data.md` (every source and check) |
+| `projects/sentiment-analysis/` | The write-up and its notebook |
+| `projects/anomaly-decay/` | The write-up and its notebook |
+| `src/dap/common/` | File paths, seeds, and the data manifest checker |
+| `src/dap/health/` | Downloading, cleaning, the feature allowlist, spatial stats, models and CV |
+| `src/dap/sentiment/` | Parsing and deduping the reviews, VADER, TF-IDF, the two transformers, evaluation |
+| `src/dap/anomalies/` | Periods, the decay regressions, multiple testing, factors and the real-time backtest |
+| `tests/` | pytest tests, plus tiny made-up data in `tests/fixtures` |
+| `data/*manifest.yaml` | Where every data file comes from, with its size and SHA256 (the data itself isn't in git) |
+| `reports/` | Generated outputs: `results.json` files, figures, the interactive map, the transformer caches |
+| [LEARNINGS.md](LEARNINGS.md) | What I've learnt and got wrong along the way |
 
 ## Notes
 
