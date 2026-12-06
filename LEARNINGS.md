@@ -255,3 +255,34 @@ This turned out to be the most important decision so far.
   the average return is only a little higher, but the volatility is much lower.
 - **Be clear about what I didn't do.** I planned a value-weighted version and didn't build it, and nothing here
   includes trading costs. Both are in the limitations rather than quietly left out.
+
+## Which vulnerabilities get exploited? (6 Dec 2026)
+
+- **"As it was published" took most of the work.** Every CVE record you can download today has been edited since
+  it came out, and some edits (NVD scores, CISA's added data) happen because the CVE was exploited. Getting each
+  record as first published meant walking the git history of two CVE repos in two formats, and skipping the
+  `** RESERVED **` placeholders in the older one.
+- **Enrichment can be the label in disguise.** NVD now scores KEV entries first, and CISA's `adp` container
+  carries KEV status itself. The feature code only reads the CNA's own container, from a list of allowed columns,
+  and a test fails if anything from the labels, dates, EPSS or the split gets near a model.
+- **Report the zero-days separately.** About half of KEV's entries are added within a week of publication, and
+  many on the day. Reporting every result for all CVEs and again for the ones not exploited within 7 days stopped
+  a model that's good at reading "exploited in the wild" advisories from looking like it can see the future.
+- **Validation with a few dozen positives can't pick a model.** Logistic regression and LightGBM were within noise
+  on validation; LightGBM edged it and logistic regression did better on test. I kept the validation pick as the
+  "main" model and report both, rather than swapping after seeing the test year.
+- **Write down what changed after the first test run.** I made three changes after a dry run of the test year:
+  a wider C grid for logistic regression (its best value was on the edge on validation), counting Packet Storm's
+  new domains as exploit links (and rebuilding), and fitting the without-CVSS and without-`E:` versions of both
+  models. None were chosen by looking at test results, and all three are listed in `results.json` and the README.
+- **Leave the grid corners alone.** LightGBM's best settings sit at the corners of its grid. Widening it would be
+  easy, but the validation differences are within noise, so it would just be tuning on noise.
+- **A label rule can go wrong after you've set it.** In the test year a large share of Exploit-DB positives are
+  old exploits that VulnCheck's back-catalogue linked to new CVEs. Changing the rule after seeing that would have
+  been a leak of its own, so I kept it and wrote the problem up instead.
+- **Check that a download is whole.** Five EPSS files were cut short by a dropped connection with no error. Every
+  file is now checked to be a complete gzip before it's trusted.
+- **Big data mostly means not loading it.** Sorting each month of EPSS by CVE before writing Parquet made it about
+  five times smaller. In the benchmark, DuckDB and Polars stream through the whole 470 million rows, while pandas
+  has to load everything first, so it only fits slices of it. Running each engine in its own process with a memory
+  cap kept the benchmark from taking the laptop down with it.

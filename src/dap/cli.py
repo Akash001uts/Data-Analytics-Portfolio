@@ -1,6 +1,7 @@
 """Command line entry point: `dap health|sentiment|anomalies|vuln ...`."""
 
 import argparse
+import json
 import logging
 import sys
 from pathlib import Path
@@ -235,6 +236,32 @@ def _vuln_train(args: argparse.Namespace) -> int:
     return 0
 
 
+def _vuln_bench(args: argparse.Namespace) -> int:
+    from dap.vuln import bench
+
+    if args.render_only:
+        r = json.loads(bench.results_path().read_text(encoding="utf-8"))
+    else:
+        try:
+            r = bench.bench(
+                engines=tuple(args.engines),
+                queries=tuple(args.queries),
+                scopes=tuple(args.scopes),
+                repeats=args.repeats,
+                threads=args.threads,
+                cap_gb=args.memory_cap_gb,
+            )
+        except FileNotFoundError as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 1
+        print(f"wrote {bench.write(r, Path(args.out) if args.out else None)}")
+        if args.out:
+            return 0
+    if bench.update(r):
+        print(f"updated {bench.doc_path()}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="dap", description=__doc__)
     parser.add_argument("-v", "--verbose", action="store_true", help="log progress")
@@ -326,6 +353,26 @@ def build_parser() -> argparse.ArgumentParser:
     vbuild.set_defaults(func=_vuln_build)
     vtrain = vcmd.add_parser("train", help="fit the models, score the test year, write results")
     vtrain.set_defaults(func=_vuln_train)
+    vbench = vcmd.add_parser(
+        "bench", help="time pandas, Polars and DuckDB on the same EPSS queries"
+    )
+    vbench.add_argument("--engines", nargs="+", default=["pandas", "polars", "duckdb"])
+    vbench.add_argument("--queries", nargs="+", default=["monthly", "first", "asof"])
+    vbench.add_argument("--scopes", nargs="+", default=["month", "quarter", "year", "all"])
+    vbench.add_argument("--repeats", type=int, default=3, help="timed runs per cell (default 3)")
+    vbench.add_argument("--threads", type=int, default=4, help="threads per engine (default 4)")
+    vbench.add_argument(
+        "--memory-cap-gb", type=float, default=5.0, help="stop any run past this (default 5)"
+    )
+    vbench.add_argument(
+        "--out", help="write the results here instead, and leave benchmarks.md alone"
+    )
+    vbench.add_argument(
+        "--render-only",
+        action="store_true",
+        help="rewrite benchmarks.md from the saved results without running anything",
+    )
+    vbench.set_defaults(func=_vuln_bench)
 
     return parser
 

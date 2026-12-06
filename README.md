@@ -16,6 +16,7 @@ tag if you want to see where I started.
 | [Avoidable hospital admissions](projects/avoidable-hospitalisations) | Which parts of Australia have more potentially preventable hospital admissions than you'd expect from their social and access profile? | Done, with an [interactive map](https://akash001uts.github.io/Data-Analytics-Portfolio/) |
 | [Sentiment analysis, redone](projects/sentiment-analysis) | When you measure it properly, how much better is a transformer than simple baselines at reading food reviews? | Done |
 | [Do stock market anomalies survive publication?](projects/anomaly-decay) | How much of a published stock market anomaly's return is still there after the paper comes out, and how far off is a backtest that knows the future? | Done |
+| [Which vulnerabilities get exploited?](projects/vulnerability-exploitation) | On the day a CVE is published, can you predict whether it'll be exploited in the wild within a year, and does CVSS help? | Done, with a [pandas, Polars and DuckDB benchmark](projects/vulnerability-exploitation/benchmarks.md) |
 
 ## At a glance
 
@@ -25,6 +26,7 @@ tag if you want to see where I started.
 | Sentiment analysis | TF-IDF + logistic regression **macro-F1 0.694**, against 0.593 for a zero-shot RoBERTa and 0.467 for VADER |
 | Anomalies after publication | Across 186 anomalies, the average loses **54%** of its return once the paper is out (t = -6.7) |
 | Hindsight against real time | A backtest that knows the future has a **Sharpe ratio of 1.85**, against 1.07 investing as papers came out |
+| Exploited vulnerabilities | Reviewing the top 1% of 2025's CVEs by LightGBM catches **32%** of those added to CISA's KEV within a year, against 7% for the CVSS 9+ rule |
 | Checks | Leakage rules written as tests, pinned data with SHA256 checks, and CI on every push |
 
 Every number above comes from the projects' `results.json` files, and each project README explains the conditions
@@ -107,6 +109,25 @@ that lets the backtest hold far more of them at once, which makes it much less v
 
 The full write-up, with the results tables, is in the [project README](projects/anomaly-decay).
 
+## Which vulnerabilities get exploited?
+
+Tens of thousands of CVEs are published every year and only a couple of hundred a year end up on CISA's list of
+ones exploited in the wild, so patch teams triage, usually by CVSS score. Using every CVE record as it was first published (rebuilt from the CVE repos'
+git history), I tested how well CVSS and a model trained on the same day-one record pick out the ones CISA later
+lists as exploited, against EPSS's first daily score.
+
+![Recall in the top 1% of the test year for each model, for all CVEs and for those not exploited within 7 days](reports/vuln/figures/02_recall_top_1pct.png)
+
+**Why it's interesting:** the trap here is time. Most of what you can download about a CVE today was added after
+it was published, some of it because it was exploited, so the features only come from the first public version of
+each record. About half of the exploited CVEs are listed within a week of publication, many of them zero-days the
+vendor already knew about, so every result is reported twice, with and without them. A model on the day-one record is much better than CVSS at the very top of
+the list, though for CVEs exploited after the first week the CVSS 9+ rule holds up at its own, bigger workload.
+CVSS still helps inside the model, and EPSS's first score can't say much yet. The EPSS history is 470 million rows,
+which is also where pandas stopped keeping up and DuckDB and Polars took over.
+
+The full write-up, with the results tables, is in the [project README](projects/vulnerability-exploitation).
+
 ## What I've learnt
 
 I keep a running log in [LEARNINGS.md](LEARNINGS.md). The short version:
@@ -127,6 +148,9 @@ I keep a running log in [LEARNINGS.md](LEARNINGS.md). The short version:
 - **Check that a leakage test can fail.** My first look-ahead test for the anomaly backtest passed against code
   that leaked, because it changed the future one month too late. I only found out by putting the leak in on
   purpose.
+- **Use the data as it was on the day.** CVE records get edited after they're published, partly because they're
+  exploited. Rebuilding each one as first published from git history was most of the work in the vulnerability
+  project, and it's what makes its results mean anything.
 
 ## Running it step by step
 
@@ -232,7 +256,22 @@ Everything here runs on a normal laptop, with no GPU and no accounts to sign up 
    second runs every analysis, writes `reports/anomalies/` and updates the project README's numbers (about a
    minute, most of it the bootstrap).
 
-10. **Open the notebooks.** They're already run, so you can read them on GitHub. To run them yourself:
+10. **The vulnerability project.**
+
+    ```
+    uv run dap vuln fetch
+    uv run dap vuln build
+    uv run dap vuln train
+    uv run dap vuln bench
+    ```
+
+    This one is bigger: the fetch downloads about 5 GB (two CVE repos with their history, KEV, Exploit-DB and every
+    daily EPSS file since 2021) and takes about 45 minutes the first time. The build makes the as-published CVE
+    table and a Parquet copy of the EPSS history (about 6 minutes), the training run fits every model (about 15-20
+    minutes), and the bench times pandas, Polars and DuckDB on the EPSS data. Close other heavy programs first:
+    the training and the benchmark both need a few GB of free memory.
+
+11. **Open the notebooks.** They're already run, so you can read them on GitHub. To run them yourself:
 
     ```
     uv sync --group notebooks
@@ -240,7 +279,8 @@ Everything here runs on a normal laptop, with no GPU and no accounts to sign up 
     ```
 
     The health notebooks are in `projects/avoidable-hospitalisations/notebooks`, the sentiment one is in
-    `projects/sentiment-analysis/notebooks`, and the anomaly one is in `projects/anomaly-decay/notebooks`.
+    `projects/sentiment-analysis/notebooks`, the anomaly one is in `projects/anomaly-decay/notebooks`, and the
+    vulnerability one is in `projects/vulnerability-exploitation/notebooks`.
 
 ### If something goes wrong
 
