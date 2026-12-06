@@ -280,7 +280,8 @@ Everything here runs on a normal laptop, with no GPU and no accounts to sign up 
 
     The health notebooks are in `projects/avoidable-hospitalisations/notebooks`, the sentiment one is in
     `projects/sentiment-analysis/notebooks`, the anomaly one is in `projects/anomaly-decay/notebooks`, and the
-    vulnerability one is in `projects/vulnerability-exploitation/notebooks`.
+    vulnerability ones are in `projects/vulnerability-exploitation/notebooks`. Notebook 02 there only reads
+    `reports/vuln/results.json`, so it runs without downloading any data.
 
 ### If something goes wrong
 
