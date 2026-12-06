@@ -246,10 +246,12 @@ This turned out to be the most important decision so far.
   alphas would drift every time someone re-ran this. Making the factors from the pinned release keeps everything
   reproducible from one source, at the cost of a market factor without a risk-free rate.
 - **Check that a leakage test can fail.** My first look-ahead test for the real-time portfolio passed against code
-  I'd deliberately made leaky, because the shock it applied was too small to change any decision. I made it set
-  every future return to a huge loss, and now the broken code fails it.
+  I'd deliberately made leaky (a trailing t-stat that included the current month). The test only changed returns
+  after the last month it compared, so a rule that peeked one month ahead never saw the change. Now it changes
+  every return from the cut month on to a huge loss, and the broken code fails it.
 - **The answer I didn't expect was the best part.** I assumed a hindsight backtest looked good because it picks
   winners with the future. Almost every anomaly passes that filter anyway, so it barely matters. What matters is
-  holding anomalies before they were published, and the extra diversification of holding all of them from the start.
+  holding anomalies before they were published, and mostly because that means holding far more of them at once:
+  the average return is only a little higher, but the volatility is much lower.
 - **Be clear about what I didn't do.** I planned a value-weighted version and didn't build it, and nothing here
   includes trading costs. Both are in the limitations rather than quietly left out.

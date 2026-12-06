@@ -86,7 +86,8 @@ picture.
 McLean and Pontiff found ten years ago, and that holds after a time trend, a six-factor adjustment and several
 other checks. Then I built a portfolio that only invests in anomalies once they're published and only on past data,
 and compared it with a hindsight backtest. I expected the cheat to be picking winners with the future. It
-wasn't: almost all of the gap comes from holding anomalies before anyone had published them.
+wasn't: almost all of the gap comes from holding anomalies before anyone had published them, and mostly because
+that lets the backtest hold far more of them at once, which makes it much less volatile.
 
 The full write-up, with the results tables, is in the [project README](projects/anomaly-decay).
 
@@ -108,7 +109,8 @@ I keep a running log in [LEARNINGS.md](LEARNINGS.md). The short version:
 - **Measure the claim you're making.** Measured properly, RoBERTa is better than VADER, but a plain TF-IDF model
   trained on the reviews beats them both.
 - **Check that a leakage test can fail.** My first look-ahead test for the anomaly backtest passed against code
-  that leaked. I only found out by putting the leak in on purpose, and then made the test stricter.
+  that leaked, because it changed the future one month too late. I only found out by putting the leak in on
+  purpose.
 
 ## Running it step by step
 

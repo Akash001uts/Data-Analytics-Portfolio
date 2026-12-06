@@ -64,8 +64,9 @@ how would you have done compared with a backtest that knows which ones work?
     are autocorrelated, so single months would make the intervals too narrow), and all three portfolios are
     resampled on the same blocks, so I can put an interval on the difference.
 - **Leakage tests.** A test sets every return from a chosen month on to a huge loss and checks that no real-time
-  holding before that month changes. I made sure it works by putting a leak into the code on purpose; the first
-  version of the test missed it, so I made it stricter. Other tests check that the replication ratings can't
+  holding up to that month changes. I made sure it works by putting a leak into the code on purpose (letting the
+  rule see the current month's return). The first version of the test missed it, because it only changed months
+  *after* the last one it compared, so a rule that peeked one month ahead never saw the change. Other tests check that the replication ratings can't
   change the real-time portfolio, that nothing is held before publication, and that scaling only ever uses
   in-sample months.
 
@@ -149,22 +150,25 @@ Differences in Sharpe ratio (same resampled months):
   picking winners with the future would be the big cheat. It barely matters: almost every anomaly passes the
   full-sample filter, so the "same picks, held after publication" portfolio and the real-time one end up nearly
   the same, and their Sharpe ratios differ by only a few hundredths. Nearly all of the gap comes from holding
-  anomalies *before* they were published, when they were at their strongest and when nobody could have known
-  about them. It also matters that the hindsight portfolio holds every anomaly from day one, so it's much more
-  diversified early on: its average return is only a little higher, but it's far less volatile.
+  anomalies *before* they were published, when nobody could have known about them. But it's mostly breadth, not
+  extra return: the hindsight portfolio holds well over a hundred anomalies from day one, while the published-only
+  ones start with a handful, so it's far less volatile. Its average return is only a little higher, and with the
+  published-only portfolio's volatility its Sharpe ratio would be only a little higher too.
 - **Even the real-time portfolio looks good,** but that's before trading costs, and many anomalies trade small,
   expensive stocks. I wouldn't read its Sharpe ratio as something you could actually earn.
 
 ## What I learnt
 
-- **Test that your leakage test can fail.** My first look-ahead test passed against code that leaked, because the
-  shock I used was too small to change any decision. I only found that out by breaking the code on purpose.
+- **Test that your leakage test can fail.** My first look-ahead test passed against code that leaked, because it
+  only changed returns after the last month it checked, one month too late to catch a rule that peeks at the
+  current month. I only found that out by breaking the code on purpose.
 - **Old dates can break code in quiet ways.** statsmodels' clustered errors failed because months before 1970
   turn into negative numbers when you convert them to integers, so I switched to plain group codes.
 - **Pin the data even when it's "just a download".** Building the factors from the same pinned release, instead
   of a file that's revised every month, means anyone re-running this gets exactly my numbers.
 - **The interesting result was the one I didn't predict.** I set up the hindsight comparison expecting stock
-  picking with the future to be the problem, and it turned out to be timing.
+  picking with the future to be the problem, and it turned out to be timing, and mostly through how many
+  anomalies the backtest could hold at once.
 
 ## Limitations
 
@@ -178,6 +182,8 @@ Differences in Sharpe ratio (same resampled months):
   without subtracting a risk-free rate (the release doesn't include one), and the other factors are OSAP's own
   versions of the size, book-to-market, momentum, operating profitability and asset growth anomalies. They start in
   1963, so the factor-adjusted results cover fewer months and fewer anomalies.
+- **The hindsight comparison mixes timing with breadth.** Holding anomalies before publication also means holding
+  many more of them at once, so the Sharpe gap overstates what knowing about them early is worth on its own.
 - **Publication timing is by year.** A paper published in December and one published in January are treated the
   same, and working papers often circulate for years before publication, so some "before publication" months
   weren't really before people knew.
